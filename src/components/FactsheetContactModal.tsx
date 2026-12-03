@@ -4,21 +4,24 @@ import { X, CheckCircle2 } from 'lucide-react';
 interface FactsheetContactModalProps {
   isOpen: boolean;
   onClose: () => void;
-  defaultMode?: 'inquiry' | 'sample';
+  defaultMode?: 'onboarding' | 'class';
+  defaultTrack?: string;
 }
 
 export default function FactsheetContactModal({
   isOpen,
   onClose,
-  defaultMode = 'sample',
+  defaultMode = 'onboarding',
+  defaultTrack = '',
 }: FactsheetContactModalProps) {
   const [formData, setFormData] = useState({
     name: '',
-    company: '',
-    email: '',
     phone: '',
-    industry: '법무 · 세무 · 회계 · 부동산',
-    solutionType: defaultMode === 'sample' ? '무료 AI 업무 진단' : '고객 응대 · 예약 자동화',
+    email: '',
+    track: defaultTrack || '온라인 셀러 (스마트스토어·쿠팡)',
+    programType:
+      defaultMode === 'onboarding' ? '1:1 무료 온보딩 진단 상담' : '왕초보 마스터 클래스 수강 신청',
+    level: '완전 처음 (왕초보)',
     message: '',
   });
 
@@ -30,12 +33,16 @@ export default function FactsheetContactModal({
     if (isOpen) {
       setFormData((prev) => ({
         ...prev,
-        solutionType: defaultMode === 'sample' ? '무료 AI 업무 진단' : '고객 응대 · 예약 자동화',
+        track: defaultTrack || prev.track,
+        programType:
+          defaultMode === 'onboarding'
+            ? '1:1 무료 온보딩 진단 상담'
+            : '왕초보 마스터 클래스 수강 신청',
       }));
       setIsSuccess(false);
       setErrorMessage('');
     }
-  }, [isOpen, defaultMode]);
+  }, [isOpen, defaultMode, defaultTrack]);
 
   if (!isOpen) return null;
 
@@ -58,15 +65,15 @@ export default function FactsheetContactModal({
 
     try {
       const emailPayload = {
-        _subject: `[AI 솔루션 문의] ${formData.name}님 (${formData.company || formData.industry}) - ${formData.solutionType}`,
+        _subject: `[AI 수익화 클래스 문의] ${formData.name}님 - ${formData.programType}`,
         _replyto: formData.email,
         _cc: 'apark12321@gmail.com',
-        담당자명: formData.name,
-        상호_사무소명: formData.company || '(미입력)',
-        업종: formData.industry,
-        희망_솔루션: formData.solutionType,
+        신청자명: formData.name,
         연락처: formData.phone,
         이메일: formData.email,
+        희망_프로그램: formData.programType,
+        관심_트랙: formData.track,
+        현재_수준: formData.level,
         문의_내용: formData.message || '(추가 내용 없음)',
       };
 
@@ -97,6 +104,16 @@ export default function FactsheetContactModal({
     }
   };
 
+  const trackPresets = [
+    '온라인 셀러 (스마트스토어·쿠팡)',
+    '유튜브 · 쇼츠 크리에이터',
+    '블로그 애드센스 · SEO 수익화',
+    '전자책 · 디지털 상품 판매',
+    '아직 미정 (맞춤 트랙 추천 희망)',
+  ];
+
+  const hasCustomTrack = Boolean(defaultTrack && !trackPresets.includes(defaultTrack));
+
   return (
     <div
       onClick={onClose}
@@ -117,32 +134,31 @@ export default function FactsheetContactModal({
 
         {isSuccess ? (
           <div className="text-center py-6">
-            <div className="w-11 h-11 bg-blue-50 text-[#2563EB] flex items-center justify-center mx-auto mb-4 rounded-full">
+            <div className="w-11 h-11 bg-[#EFF5FF] text-[#0052CC] flex items-center justify-center mx-auto mb-4 rounded-full">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <h3 className="text-lg font-bold text-slate-900 mb-1.5">
-              상담 신청이 접수되었습니다
+              신청이 접수되었습니다
             </h3>
             <p className="text-sm text-slate-600 mb-5 leading-relaxed">
-              남겨주신 업종과 내용을 검토한 뒤 영업일 기준 빠르게 회신드리겠습니다.
+              남겨주신 트랙과 현재 수준을 확인한 뒤 빠르게 온보딩 일정을 안내해 드리겠습니다.
             </p>
-            <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-xs text-slate-600 mb-6 text-left space-y-1">
+            <div className="bg-[#F4F7FB] border border-slate-200 rounded-lg p-3.5 text-xs text-slate-600 mb-6 text-left space-y-1">
               <div>
                 <span className="font-semibold text-slate-900">신청자:</span> {formData.name}
-                {formData.company ? ` (${formData.company})` : ''}
               </div>
               <div>
-                <span className="font-semibold text-slate-900">업종:</span> {formData.industry}
+                <span className="font-semibold text-slate-900">신청 항목:</span> {formData.programType}
               </div>
               <div>
-                <span className="font-semibold text-slate-900">희망 분야:</span> {formData.solutionType}
+                <span className="font-semibold text-slate-900">관심 트랙:</span> {formData.track}
               </div>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold rounded-lg text-sm cursor-pointer transition-colors"
+              className="px-6 py-2.5 bg-[#0052CC] hover:bg-[#003F9E] text-white font-semibold rounded-lg text-sm cursor-pointer transition-colors"
             >
               확인
             </button>
@@ -150,13 +166,13 @@ export default function FactsheetContactModal({
         ) : (
           <div>
             <div className="mb-6 pr-6">
-              <div className="text-xs font-semibold text-[#2563EB] mb-1">
-                {defaultMode === 'sample' ? '무료 업무 진단' : '맞춤형 AI 개발 문의'}
+              <div className="text-xs font-bold text-[#0052CC] mb-1">
+                {defaultMode === 'onboarding' ? '1:1 온보딩 컨설팅' : '마스터 클래스 수강 문의'}
               </div>
-              <h2 className="text-xl font-bold text-slate-900 tracking-tight">
-                {defaultMode === 'sample'
-                  ? '우리 업종 AI 자동화 무료 진단'
-                  : '맞춤형 AI 솔루션 제작 상담'}
+              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
+                {defaultMode === 'onboarding'
+                  ? 'AI 수익화 무료 온보딩 상담'
+                  : '왕초보 마스터 클래스 신청'}
               </h2>
             </div>
 
@@ -170,7 +186,7 @@ export default function FactsheetContactModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    성함 <span className="text-[#2563EB]">*</span>
+                    성함 <span className="text-[#0052CC]">*</span>
                   </label>
                   <input
                     type="text"
@@ -178,27 +194,12 @@ export default function FactsheetContactModal({
                     placeholder="홍길동"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none bg-white text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#0052CC] focus:ring-2 focus:ring-[#0052CC]/15 outline-none bg-white text-sm"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    상호 · 사무소명
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="예) 청라세무회계 / OO카페"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none bg-white text-sm"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    연락처 <span className="text-[#2563EB]">*</span>
+                    연락처 <span className="text-[#0052CC]">*</span>
                   </label>
                   <input
                     type="tel"
@@ -206,79 +207,77 @@ export default function FactsheetContactModal({
                     placeholder="010-1234-5678"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none bg-white text-sm"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#0052CC] focus:ring-2 focus:ring-[#0052CC]/15 outline-none bg-white text-sm"
                   />
                 </div>
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    이메일 <span className="text-[#2563EB]">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="email@example.com"
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none bg-white text-sm"
-                  />
-                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  이메일 <span className="text-[#0052CC]">*</span>
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="email@example.com"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#0052CC] focus:ring-2 focus:ring-[#0052CC]/15 outline-none bg-white text-sm"
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    업종 선택
+                    관심 수익 트랙
                   </label>
                   <select
-                    value={formData.industry}
-                    onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:border-[#2563EB] outline-none bg-white text-sm"
+                    value={formData.track}
+                    onChange={(e) => setFormData({ ...formData, track: e.target.value })}
+                    className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:border-[#0052CC] outline-none bg-white text-sm"
                   >
-                    <option value="법무 · 세무 · 회계 · 부동산">법무 · 세무 · 회계 · 부동산</option>
-                    <option value="병원 · 약국 · 학원">병원 · 약국 · 학원</option>
-                    <option value="커피숍 · 카페 · 식당 · 베이커리">커피숍 · 카페 · 식당 · 베이커리</option>
-                    <option value="휴대폰 판매점 · 세탁소 · 과일가게 · 정육점">
-                      휴대폰 판매점 · 세탁소 · 과일가게 · 정육점
-                    </option>
-                    <option value="기타 소상공인 · 개인사업자">기타 소상공인 · 개인사업자</option>
+                    {hasCustomTrack && <option value={defaultTrack}>{defaultTrack}</option>}
+                    {trackPresets.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    희망 솔루션
+                    현재 경험 수준
                   </label>
                   <select
-                    value={formData.solutionType}
-                    onChange={(e) => setFormData({ ...formData, solutionType: e.target.value })}
-                    className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:border-[#2563EB] outline-none bg-white text-sm"
+                    value={formData.level}
+                    onChange={(e) => setFormData({ ...formData, level: e.target.value })}
+                    className="w-full px-3 py-2.5 rounded-lg border border-slate-300 focus:border-[#0052CC] outline-none bg-white text-sm"
                   >
-                    <option value="무료 AI 업무 진단">무료 AI 업무 진단</option>
-                    <option value="고객 응대 · 예약 자동화">고객 응대 · 예약 자동화</option>
-                    <option value="검색 최적화(SEO) · AI 마케팅 홍보">검색 최적화(SEO) · AI 마케팅 홍보</option>
-                    <option value="문서 · 정산 · 발주 자동화">문서 · 정산 · 발주 자동화</option>
-                    <option value="우리 매장 전용 웹·앱 제작">우리 매장 전용 웹·앱 제작</option>
+                    <option value="완전 처음 (왕초보)">완전 처음 (왕초보)</option>
+                    <option value="AI 도구만 조금 써봄">AI 도구만 조금 써봄</option>
+                    <option value="채널·스토어 개설 완료">채널·스토어 개설 완료</option>
                   </select>
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  자동화하고 싶은 업무 (선택)
+                  궁금한 점 · 목표 (선택)
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="예) 카카오톡 채널 예약 응대 자동화 / 세무 증빙 정리 / 지역 SEO 세팅"
+                  placeholder="예) 직장인 저녁 시간 활용해 블로그 애드센스 첫 승인 받고 싶습니다"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none bg-white text-sm resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:border-[#0052CC] focus:ring-2 focus:ring-[#0052CC]/15 outline-none bg-white text-sm resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm transition-colors cursor-pointer disabled:opacity-60"
+                className="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#003F9E] text-white font-semibold text-sm transition-colors cursor-pointer disabled:opacity-60"
               >
                 {isSubmitting ? '접수 중...' : '신청하기'}
               </button>

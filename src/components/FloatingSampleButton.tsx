@@ -37,10 +37,10 @@ export default function FloatingSampleButton({ onOpenSampleModal }: FloatingSamp
       <button
         type="button"
         onClick={onOpenSampleModal}
-        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs sm:text-sm font-semibold shadow-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#0052CC] hover:bg-[#003F9E] text-white text-xs sm:text-sm font-semibold shadow-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
       >
         <MessageSquare className="w-4 h-4" />
-        <span>무료 진단</span>
+        <span>1:1 무료 상담</span>
       </button>
     </aside>
   );

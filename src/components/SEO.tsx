@@ -14,11 +14,11 @@ export interface SEOProps {
 }
 
 const DEFAULT_SEO = {
-  title: 'AVRO — 소상공인·자영업자·전문직 맞춤형 AI 솔루션 · SEO 마케팅 개발사',
+  title: 'AVRO — AI 수익화 왕초보 마스터 클래스 & 1:1 온보딩 컨설팅',
   description:
-    '법무·세무·회계·병원·부동산부터 카페·식당·베이커리·학원·동네 매장까지. 업무 자동화 AI 솔루션과 검색 최적화(SEO/GEO)·마케팅 홍보 세팅을 함께 구축합니다.',
+    '온라인 셀러, 얼굴 없는 유튜브·쇼츠, 블로그 애드센스까지. 왕초보도 첫 수익 구조를 완성하는 AI 기초 마스터 클래스와 1:1 밀착 온보딩 컨설팅을 제공합니다.',
   keywords:
-    'AI 솔루션 개발, 자영업자 AI, 소상공인 AI 자동화, 전문직 AI, 검색 최적화 SEO, GEO AI 검색 노출, 소상공인 마케팅 홍보, 병원 예약 자동화, 세무 AI, 개인사업자 맞춤 소프트웨어, AVRO, 에이브로',
+    'AI 수익화, AI 부업, 온라인 셀러 AI, 스마트스토어 상세페이지 AI, AI 유튜브 쇼츠, 블로그 애드센스 AI, 왕초보 AI 클래스, 1:1 온보딩 컨설팅, AVRO, 에이브로',
   ogType: 'website',
   ogUrl: 'https://avro.co.kr',
   robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
@@ -35,7 +35,7 @@ export const DEFAULT_STRUCTURED_DATA = {
       url: 'https://avro.co.kr',
       email: 'ceo@avro.co.kr',
       description:
-        '자영업자, 소상공인, 전문직 및 개인사업자를 위한 맞춤형 AI 업무 자동화 솔루션과 검색 최적화(SEO/GEO)·홍보 시스템을 개발하는 AI 전문 개발사',
+        '온라인 셀러, 유튜버, 블로그 애드센스 등 왕초보를 위한 AI 수익 창출 기초 마스터 클래스 및 1:1 온보딩 컨설팅 교육 플랫폼',
       address: {
         '@type': 'PostalAddress',
         streetAddress: '청라에메랄드로 99',
@@ -47,9 +47,9 @@ export const DEFAULT_STRUCTURED_DATA = {
     {
       '@type': 'ProfessionalService',
       '@id': 'https://avro.co.kr/#service',
-      name: 'AVRO 맞춤형 AI 솔루션 및 검색 최적화(SEO) 개발 서비스',
+      name: 'AVRO AI 수익화 마스터 클래스 & 1:1 온보딩 컨설팅',
       description:
-        '법무, 세무, 회계, 병원, 약국, 부동산, 카페, 식당, 베이커리, 학원, 휴대폰 판매점, 세탁소, 과일가게, 정육점 등 업종 특화 AI 자동화 및 SEO·마케팅 홍보 세팅.',
+        '온라인 셀러(스마트스토어·쿠팡), 얼굴 없는 AI 유튜브·쇼츠, 구글 애드센스 SEO 블로그, 전자책·디지털 상품 왕초보 기초 마스터 클래스 및 1:1 초기 세팅 온보딩.',
       url: 'https://avro.co.kr',
       email: 'ceo@avro.co.kr',
       areaServed: 'KR',
@@ -61,14 +61,14 @@ export const DEFAULT_STRUCTURED_DATA = {
       },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: '업종별 맞춤형 AI 솔루션 및 SEO 마케팅',
+        name: 'AI 수익화 마스터 클래스 및 온보딩',
         itemListElement: [
           {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: '무료 AI 업무 진단 및 시안 제안',
-              description: '업종별 반복 업무 분석과 맞춤형 AI 자동화 화면·견적 사전 제안',
+              name: '30초 AI 수익 트랙 진단 및 무료 온보딩 상담',
+              description: '보유 시간과 성향에 맞춘 최적 AI 수익화 트랙 및 4주 로드맵 무료 진단',
             },
             price: '0',
             priceCurrency: 'KRW',
@@ -77,16 +77,16 @@ export const DEFAULT_STRUCTURED_DATA = {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: '맞춤형 AI 고객 응대·예약·정산·전용 웹앱 개발',
-              description: '카카오톡 채널·알림톡·네이버 예약·POS·문서 자동화를 하나로 연결하는 전용 AI 소프트웨어 구축',
+              name: '온라인 셀러 · 유튜브 · 블로그 애드센스 왕초보 마스터 클래스',
+              description: '계정·스토어 개설부터 AI 실전 프롬프트, 첫 상품·영상·포스팅 발행까지 3단계 커리큘럼',
             },
           },
           {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: '검색 최적화(SEO/GEO) 및 AI 마케팅 홍보 세팅',
-              description: '네이버·구글·AI 검색 상위 노출 구조 세팅 및 업종별 홍보·단골 알림 자동화',
+              name: '1:1 밀착 온보딩 컨설팅',
+              description: '화면 공유 기반 초기 도구 세팅, SEO·애드센스 승인 구조 점검, 4주 사후 피드백 지원',
             },
           },
         ],

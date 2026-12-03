@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 
 interface WebFooterProps {
-  onOpenModal: (mode?: 'inquiry' | 'sample') => void;
+  onOpenModal: (options?: { mode?: 'onboarding' | 'class'; track?: string }) => void;
   onOpenTerms: () => void;
   onOpenPrivacy: () => void;
 }
@@ -16,38 +16,38 @@ export default function WebFooter({
       id="contact-section"
       className="bg-[#0F172A] text-white border-t border-slate-800"
     >
-      {/* Closing Conversion Strip */}
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-20 md:py-24">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-16 border-b border-slate-800">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 py-18 md:py-22">
+        {/* Closing CTA Strip */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-14 border-b border-slate-800">
           <div className="max-w-xl">
-            <div className="text-xs font-medium text-blue-400 mb-3">
-              무료 업무 진단 · 맞춤 견적
+            <div className="text-xs font-semibold text-blue-400 mb-2.5">
+              AI 수익화 무료 온보딩 상담
             </div>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-balance text-white mb-3">
-              우리 가게·사무실에 필요한 AI,
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight text-balance text-white mb-3">
+              나에게 맞는 AI 수익화 트랙,
               <br />
-              부담 없이 먼저 진단받아 보세요
+              지금 무료로 진단받으세요
             </h2>
             <p className="text-sm text-slate-400 leading-relaxed">
-              업종과 고민만 남겨주시면 실제 적용 가능한 화면과 견적을 안내해 드립니다.
+              온라인 셀러 · 유튜브 · 블로그 애드센스 왕초보 맞춤 커리큘럼 및 1:1 세팅 안내
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 shrink-0">
+          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
             <button
               type="button"
-              onClick={() => onOpenModal('sample')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              onClick={() => onOpenModal({ mode: 'onboarding' })}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0052CC] hover:bg-[#003F9E] text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>무료 업무 진단 신청</span>
+              <span>무료 온보딩 상담 신청</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
               type="button"
-              onClick={() => onOpenModal('inquiry')}
+              onClick={() => onOpenModal({ mode: 'class' })}
               className="inline-flex items-center justify-center px-5 py-3 rounded-lg border border-slate-700 hover:border-slate-500 text-slate-200 hover:text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
-              프로젝트 문의
+              클래스 수강 문의
             </button>
           </div>
         </div>
@@ -55,7 +55,7 @@ export default function WebFooter({
         {/* Quiet Corporate Info */}
         <div className="pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-xs text-slate-400">
           <div className="space-y-1.5">
-            <div className="text-sm font-bold text-white">AVRO</div>
+            <div className="text-sm font-extrabold text-white">AVRO</div>
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
               <span>주식회사 에이브로</span>
               <span aria-hidden="true">·</span>

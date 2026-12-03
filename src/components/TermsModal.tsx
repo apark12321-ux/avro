@@ -38,25 +38,25 @@ export default function TermsModal({ isOpen, type, onClose }: TermsModalProps) {
               <div>
                 <h4 className="font-bold text-slate-900 mb-1">제1조 (목적)</h4>
                 <p>
-                  본 약관은 주식회사 에이브로(AVRO)가 제공하는 소상공인·자영업자·전문직
-                  맞춤형 AI 솔루션 개발 및 업무 자동화 구축 서비스의 이용 조건과 절차를
-                  규정합니다.
+                  본 약관은 주식회사 에이브로(AVRO)가 제공하는 AI 수익화 기초 마스터 클래스 및
+                  1:1 온보딩 컨설팅 서비스의 이용 조건과 절차를 규정합니다.
                 </p>
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 mb-1">제2조 (개발 및 납품)</h4>
+                <h4 className="font-bold text-slate-900 mb-1">제2조 (교육 및 컨설팅 제공)</h4>
                 <p>
-                  1. 회사는 사전 확정된 기능 명세와 일정에 따라 솔루션을 개발 및 배포합니다.
+                  1. 회사는 사전 안내된 커리큘럼과 일정에 따라 온라인 셀러·유튜브·블로그 애드센스
+                  실습 교육 및 1:1 온보딩을 제공합니다.
                   <br />
-                  2. 납품 후 합의된 안정화 기간 내 당사 과실로 발생한 오류는 무상으로 수정합니다.
+                  2. 제공되는 교육 자료 및 프롬프트 템플릿은 수강생 본인의 학습·운영 목적에 한해
+                  이용할 수 있습니다.
                 </p>
               </div>
               <div>
-                <h4 className="font-bold text-slate-900 mb-1">제3조 (보안 및 소유권)</h4>
+                <h4 className="font-bold text-slate-900 mb-1">제3조 (수익 결과에 대한 안내)</h4>
                 <p>
-                  1. 최종 납품된 맞춤형 솔루션의 사용권 및 산출물 귀속 조건은 개별 계약에 따릅니다.
-                  <br />
-                  2. 회사는 프로젝트 수행 중 취득한 고객사의 영업·고객 데이터에 대해 비밀유지(NDA)를 엄수합니다.
+                  본 클래스와 컨설팅은 AI 도구 활용 및 수익화 구조 세팅을 지원하는 실무 교육이며,
+                  개별 실행도와 시장 환경에 따라 실제 수익 규모는 달라질 수 있습니다.
                 </p>
               </div>
             </>
@@ -65,14 +65,14 @@ export default function TermsModal({ isOpen, type, onClose }: TermsModalProps) {
               <div>
                 <h4 className="font-bold text-slate-900 mb-1">1. 수집 항목 및 이용 목적</h4>
                 <p>
-                  성함, 상호·사무소명, 업종, 연락처, 이메일 주소 — 무료 업무 진단 및 맞춤형 AI
-                  솔루션 견적 상담 목적
+                  성함, 연락처, 이메일 주소, 관심 트랙 — 무료 온보딩 진단 상담 및 마스터 클래스
+                  수강 안내 목적
                 </p>
               </div>
               <div>
                 <h4 className="font-bold text-slate-900 mb-1">2. 보유 기간 및 파기</h4>
                 <p>
-                  상담 및 계약 목적 달성 후 지체 없이 파기하며, 전자적 파일은 복구 불가능한
+                  상담 및 교육 안내 목적 달성 후 지체 없이 파기하며, 전자적 파일은 복구 불가능한
                   방식으로 안전하게 삭제합니다.
                 </p>
               </div>
@@ -88,7 +88,7 @@ export default function TermsModal({ isOpen, type, onClose }: TermsModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+            className="px-5 py-2 bg-[#0052CC] hover:bg-[#003F9E] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
           >
             확인
           </button>

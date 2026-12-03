@@ -2,10 +2,9 @@ import { useState } from 'react';
 import SEO from './components/SEO';
 import WebNavbar from './components/WebNavbar';
 import WebHero from './components/WebHero';
-import IndustryAIShowcase from './components/IndustryAIShowcase';
-import PortfolioShowcase from './components/PortfolioShowcase';
-import CoreCapabilities from './components/CoreCapabilities';
-import WebEnterpriseTrust from './components/WebEnterpriseTrust';
+import TrackCurriculum, { type TrackCategory } from './components/TrackCurriculum';
+import AIPracticeLab from './components/AIPracticeLab';
+import OnboardingAndDiagnosis from './components/OnboardingAndDiagnosis';
 import WebFAQ from './components/WebFAQ';
 import WebFooter from './components/WebFooter';
 import FactsheetContactModal from './components/FactsheetContactModal';
@@ -13,48 +12,60 @@ import TermsModal from './components/TermsModal';
 import FloatingSampleButton from './components/FloatingSampleButton';
 
 export default function App() {
+  const [selectedTrack, setSelectedTrack] = useState<TrackCategory>('all');
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<'inquiry' | 'sample'>('sample');
+  const [modalMode, setModalMode] = useState<'onboarding' | 'class'>('onboarding');
+  const [modalTrack, setModalTrack] = useState<string>('');
   const [modalPolicy, setModalPolicy] = useState<'terms' | 'privacy' | null>(null);
 
-  const handleOpenModal = (mode: 'inquiry' | 'sample' = 'sample') => {
-    setModalMode(mode);
+  const handleOpenModal = (options?: { mode?: 'onboarding' | 'class'; track?: string }) => {
+    setModalMode(options?.mode ?? 'onboarding');
+    setModalTrack(options?.track ?? '');
     setIsContactModalOpen(true);
   };
 
-  let seoTitle = 'AVRO — 소상공인·자영업자·전문직 맞춤형 AI 솔루션 · SEO 마케팅 개발사';
+  let seoTitle = 'AVRO — AI 수익화 왕초보 마스터 클래스 & 1:1 온보딩 컨설팅';
   let seoDescription =
-    '법무·세무·회계·병원·부동산부터 카페·식당·베이커리·학원·동네 매장까지. 업무 자동화 AI 솔루션과 검색 최적화(SEO/GEO)·마케팅 홍보 세팅을 함께 구축합니다.';
+    '온라인 셀러, 얼굴 없는 유튜브·쇼츠, 블로그 애드센스까지. 왕초보도 첫 수익 구조를 완성하는 AI 기초 마스터 클래스와 1:1 밀착 온보딩 컨설팅을 제공합니다.';
 
   if (isContactModalOpen) {
-    if (modalMode === 'sample') {
-      seoTitle = '무료 AI 업무 진단 신청 | AVRO';
+    if (modalMode === 'onboarding') {
+      seoTitle = '1:1 무료 온보딩 진단 상담 | AVRO AI 수익화 클래스';
       seoDescription =
-        '우리 매장·사무실에서 반복되는 예약·상담·정산·문서 업무를 진단하고 맞춤형 AI 화면과 견적을 무료로 제안받으세요.';
+        '보유 시간과 성향에 맞는 AI 수익화 트랙을 진단하고 계정·AI 도구 초기 세팅을 1:1로 안내받으세요.';
     } else {
-      seoTitle = '맞춤형 AI 솔루션 개발 문의 | AVRO';
+      seoTitle = '왕초보 마스터 클래스 수강 신청 | AVRO AI 수익화 클래스';
       seoDescription =
-        '업종별 고객 응대, 예약 자동화, 문서 정리, 전용 웹·앱 제작 프로젝트 상담을 신청하세요.';
+        '온라인 셀러, 유튜브, 블로그 애드센스, 전자책까지 단계별 실습 커리큘럼 수강을 신청하세요.';
     }
   } else if (modalPolicy === 'terms') {
     seoTitle = '이용약관 | AVRO';
-    seoDescription = '주식회사 에이브로 맞춤형 AI 솔루션 개발 서비스 이용약관 안내입니다.';
+    seoDescription = '주식회사 에이브로 AI 수익화 마스터 클래스 및 온보딩 컨설팅 이용약관 안내입니다.';
   } else if (modalPolicy === 'privacy') {
     seoTitle = '개인정보처리방침 | AVRO';
-    seoDescription = '주식회사 에이브로 개인정보처리방침 및 고객 데이터 보호 정책 안내입니다.';
+    seoDescription = '주식회사 에이브로 개인정보처리방침 안내입니다.';
   }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 font-sans antialiased selection:bg-[#2563EB] selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 font-sans antialiased selection:bg-[#0052CC] selection:text-white">
       <SEO title={seoTitle} description={seoDescription} />
       <WebNavbar onOpenModal={handleOpenModal} />
 
       <main>
-        <WebHero onOpenModal={handleOpenModal} />
-        <IndustryAIShowcase onOpenModal={handleOpenModal} />
-        <PortfolioShowcase onOpenModal={handleOpenModal} />
-        <CoreCapabilities onOpenModal={handleOpenModal} />
-        <WebEnterpriseTrust />
+        <WebHero
+          onSelectTrack={setSelectedTrack}
+          onOpenModal={handleOpenModal}
+        />
+        <TrackCurriculum
+          selectedTrack={selectedTrack}
+          onSelectTrack={setSelectedTrack}
+          onOpenModal={handleOpenModal}
+        />
+        <AIPracticeLab onOpenModal={handleOpenModal} />
+        <OnboardingAndDiagnosis
+          onSelectTrack={setSelectedTrack}
+          onOpenModal={handleOpenModal}
+        />
         <WebFAQ />
       </main>
 
@@ -68,6 +79,7 @@ export default function App() {
         isOpen={isContactModalOpen}
         onClose={() => setIsContactModalOpen(false)}
         defaultMode={modalMode}
+        defaultTrack={modalTrack}
       />
 
       <TermsModal
@@ -76,7 +88,9 @@ export default function App() {
         onClose={() => setModalPolicy(null)}
       />
 
-      <FloatingSampleButton onOpenSampleModal={() => handleOpenModal('sample')} />
+      <FloatingSampleButton
+        onOpenSampleModal={() => handleOpenModal({ mode: 'onboarding' })}
+      />
     </div>
   );
 }

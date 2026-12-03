@@ -1,101 +1,275 @@
-import { useState } from 'react';
-import { ArrowRight, Layers } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ShoppingBag,
+  Youtube,
+  FileText,
+  UserCheck,
+  GraduationCap,
+} from 'lucide-react';
+import type { TrackCategory } from './TrackCurriculum';
 
 interface WebHeroProps {
-  onOpenModal: (mode?: 'inquiry' | 'sample') => void;
+  onSelectTrack: (track: TrackCategory) => void;
+  onOpenModal: (options?: { mode?: 'onboarding' | 'class'; track?: string }) => void;
 }
 
-export default function WebHero({ onOpenModal }: WebHeroProps) {
-  const [imageError, setImageError] = useState(false);
+interface HeroSlide {
+  id: string;
+  kicker: string;
+  titleLine1: string;
+  titleLine2: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaAction: 'tracks' | 'onboarding' | 'lab';
+  secondaryLabel: string;
+  secondaryTarget: string;
+  image: string;
+  imageAlt: string;
+  meta: string[];
+}
 
-  const metrics = [
-    { value: '2~4주', label: '맞춤 개발·현장 배포' },
-    { value: '1:1 설계', label: '우리 업종 전용 기능' },
-    { value: '100% 소유', label: '월 과금 없는 자체 구축' },
-    { value: '무료 진단', label: '업무 흐름 분석·견적' },
-  ];
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'masterclass',
+    kicker: 'AI 수익화 마스터 클래스',
+    titleLine1: '왕초보도 첫 수익까지,',
+    titleLine2: 'AI 수익화 기초 마스터',
+    subtitle: '온라인 셀러 · 유튜브 · 블로그 애드센스 실전 커리큘럼',
+    ctaLabel: '맞춤 클래스 보기',
+    ctaAction: 'tracks',
+    secondaryLabel: '30초 트랙 진단',
+    secondaryTarget: 'diagnosis',
+    image: '/src/assets/images/hero_ai_masterclass_1796300015508.jpg',
+    imageAlt: 'AI 수익화 마스터 클래스 학습 및 수익 성장 대시보드',
+    meta: ['왕초보 눈높이 3단계', '실습 템플릿 제공', '1:1 온보딩 연계'],
+  },
+  {
+    id: 'onboarding',
+    kicker: '1:1 온보딩 컨설팅',
+    titleLine1: '계정 세팅부터 첫 발행까지,',
+    titleLine2: '화면 보며 함께 완성',
+    subtitle: '도구 설치·스토어 개설·채널 세팅·애드센스 승인 밀착 코칭',
+    ctaLabel: '무료 온보딩 상담',
+    ctaAction: 'onboarding',
+    secondaryLabel: '진행 절차 확인',
+    secondaryTarget: 'onboarding',
+    image: '/src/assets/images/course_online_seller_1796300018118.jpg',
+    imageAlt: '온라인 셀러 상세페이지 및 스토어 1:1 온보딩 실습 환경',
+    meta: ['초기 세팅 대행·코칭', '실전 과제 피드백', '수익 구조 점검'],
+  },
+  {
+    id: 'lab',
+    kicker: 'AI 수익화 실습실',
+    titleLine1: '이론보다 바로 실전,',
+    titleLine2: '수익화 프롬프트 워크벤치',
+    subtitle: '상세페이지 카피·유튜브 대본·애드센스 SEO 글쓰기 즉시 체험',
+    ctaLabel: '실습실 체험하기',
+    ctaAction: 'lab',
+    secondaryLabel: '전체 커리큘럼',
+    secondaryTarget: 'tracks',
+    image: '/src/assets/images/course_blog_adsense_1796300019245.jpg',
+    imageAlt: '블로그 애드센스 SEO 글쓰기 및 AI 수익화 실습 화면',
+    meta: ['상세페이지 구조화', '쇼츠·롱폼 대본', 'SEO 포스팅 설계'],
+  },
+];
 
-  const scrollToPortfolio = () => {
-    const el = document.getElementById('portfolio');
+export default function WebHero({ onSelectTrack, onOpenModal }: WebHeroProps) {
+  const [slideIndex, setSlideIndex] = useState(0);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const currentSlide = HERO_SLIDES[slideIndex];
+
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const handlePrimaryCta = (action: HeroSlide['ctaAction']) => {
+    if (action === 'onboarding') {
+      onOpenModal({ mode: 'onboarding' });
+    } else if (action === 'lab') {
+      scrollTo('practice-lab');
+    } else {
+      scrollTo('tracks');
+    }
+  };
+
+  const prevSlide = () =>
+    setSlideIndex((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1));
+  const nextSlide = () =>
+    setSlideIndex((prev) => (prev === HERO_SLIDES.length - 1 ? 0 : prev + 1));
+
+  const quickTracks: Array<{
+    title: string;
+    desc: string;
+    icon: ReactNode;
+    onClick: () => void;
+  }> = [
+    {
+      title: '온라인 셀러',
+      desc: '소싱 · 상세페이지 · AI 마케팅',
+      icon: <ShoppingBag className="w-5 h-5 text-[#0052CC]" />,
+      onClick: () => {
+        onSelectTrack('seller');
+        scrollTo('tracks');
+      },
+    },
+    {
+      title: '유튜브 크리에이터',
+      desc: '무노출 쇼츠 · 대본 · AI 영상',
+      icon: <Youtube className="w-5 h-5 text-[#0052CC]" />,
+      onClick: () => {
+        onSelectTrack('youtube');
+        scrollTo('tracks');
+      },
+    },
+    {
+      title: '블로그 애드센스',
+      desc: 'SEO 글쓰기 · 승인 · 수익화',
+      icon: <FileText className="w-5 h-5 text-[#0052CC]" />,
+      onClick: () => {
+        onSelectTrack('blog');
+        scrollTo('tracks');
+      },
+    },
+    {
+      title: '1:1 온보딩 컨설팅',
+      desc: '왕초보 초기 세팅 밀착 코칭',
+      icon: <UserCheck className="w-5 h-5 text-[#0052CC]" />,
+      onClick: () => onOpenModal({ mode: 'onboarding' }),
+    },
+  ];
+
   return (
-    <section className="pt-28 pb-16 md:pt-36 md:pb-24 bg-white">
+    <section className="pt-22 pb-14 md:pt-24 md:pb-16 bg-[#F4F7FB]">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        {/* 2-Column Balanced Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 mb-5">
-              <span className="text-[#2563EB] font-semibold">AI 솔루션 · 검색 최적화(SEO)</span>
-              <span aria-hidden="true">·</span>
-              <span>소상공인 · 자영업자 · 전문직</span>
+        {/* Main Banner Frame (ebsai.co.kr signature carousel card) */}
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Left Copy Zone */}
+            <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <span className="text-xs font-bold text-[#0052CC] tracking-tight">
+                    {currentSlide.kicker}
+                  </span>
+                  <span className="font-mono tabular-nums text-xs text-slate-400">
+                    0{slideIndex + 1} / 0{HERO_SLIDES.length}
+                  </span>
+                </div>
+
+                <h1 className="text-[2rem] sm:text-[2.6rem] lg:text-[2.95rem] font-extrabold tracking-tight text-slate-900 leading-[1.18] text-balance mb-4">
+                  {currentSlide.titleLine1}
+                  <br />
+                  <span className="text-[#0052CC]">{currentSlide.titleLine2}</span>
+                </h1>
+
+                <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed mb-7">
+                  {currentSlide.subtitle}
+                </p>
+
+                {/* Primary CTA + Text Secondary */}
+                <div className="flex flex-wrap items-center gap-4 mb-8">
+                  <button
+                    type="button"
+                    onClick={() => handlePrimaryCta(currentSlide.ctaAction)}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0052CC] hover:bg-[#003F9E] text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    <span>{currentSlide.ctaLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => scrollTo(currentSlide.secondaryTarget)}
+                    className="text-sm font-semibold text-slate-700 hover:text-[#0052CC] underline underline-offset-4 decoration-slate-300 hover:decoration-[#0052CC] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  >
+                    {currentSlide.secondaryLabel}
+                  </button>
+                </div>
+              </div>
+
+              {/* Bottom Unboxed Metadata + Carousel Controls */}
+              <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
+                  {currentSlide.meta.map((item, idx) => (
+                    <span key={item} className="inline-flex items-center gap-2">
+                      <span>{item}</span>
+                      {idx < currentSlide.meta.length - 1 && (
+                        <span aria-hidden="true" className="text-slate-300">·</span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={prevSlide}
+                    aria-label="이전 배너"
+                    className="w-8 h-8 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={nextSlide}
+                    aria-label="다음 배너"
+                    className="w-8 h-8 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <h1 className="text-[2.2rem] sm:text-[2.9rem] lg:text-[3.35rem] font-bold tracking-tight text-slate-900 leading-[1.15] text-balance mb-5">
-              우리 사업에 딱 맞는 AI,
-              <br />
-              가장 쓰기 쉽게 만듭니다
-            </h1>
-
-            <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed max-w-lg mb-8">
-              법무·세무·병원부터 카페·식당·동네 매장까지.
-              <br />
-              업무 자동화부터 검색 노출(SEO)·마케팅 홍보 세팅까지 한 번에 구축합니다.
-            </p>
-
-            {/* Primary CTA + Clean Text Action */}
-            <div className="flex flex-wrap items-center gap-5">
-              <button
-                type="button"
-                onClick={() => onOpenModal('sample')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <span>무료 업무 진단 신청</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
-                onClick={scrollToPortfolio}
-                className="text-sm font-semibold text-slate-700 hover:text-slate-900 underline underline-offset-4 decoration-slate-300 hover:decoration-slate-900 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                실제 구축 사례 보기
-              </button>
-            </div>
-          </div>
-
-          {/* Right Editorial Visual Column */}
-          <div className="lg:col-span-6">
-            <div className="h-full min-h-[260px] sm:min-h-[340px] lg:min-h-[400px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
-              {!imageError ? (
+            {/* Right Editorial Visual Zone */}
+            <div className="lg:col-span-6 bg-slate-100 border-t lg:border-t-0 lg:border-l border-slate-200 min-h-[240px] sm:min-h-[320px] lg:min-h-[400px] relative">
+              {!failedImages[currentSlide.id] ? (
                 <img
-                  src="/src/assets/images/ai_studio_hero_1795479785612.jpg"
-                  alt="소상공인 및 전문직 맞춤형 AI 업무 자동화 솔루션 개발 스튜디오"
+                  src={currentSlide.image}
+                  alt={currentSlide.imageAlt}
                   referrerPolicy="no-referrer"
-                  onError={() => setImageError(true)}
+                  onError={() =>
+                    setFailedImages((prev) => ({ ...prev, [currentSlide.id]: true }))
+                  }
                   className="w-full h-full object-cover"
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-slate-400">
-                  <Layers className="w-10 h-10 mb-3 text-slate-300" />
-                  <span className="text-sm font-medium text-slate-500">AVRO Custom AI Studio</span>
+                  <GraduationCap className="w-10 h-10 mb-2 text-slate-300" />
+                  <span className="text-sm font-medium text-slate-500">AVRO AI Master Class</span>
                 </div>
               )}
             </div>
           </div>
         </div>
 
-        {/* Full-Width 4-Column Spec Strip Below Hero Split */}
-        <div className="mt-14 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          {metrics.map((item, idx) => (
-            <div key={idx}>
-              <div className="font-mono tabular-nums text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-1">
-                {item.value}
+        {/* 4-Column Quick Track Launch Bar (ebsai.co.kr quick curation strip) */}
+        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          {quickTracks.map((qt) => (
+            <button
+              key={qt.title}
+              type="button"
+              onClick={qt.onClick}
+              className="group bg-white hover:bg-[#F8FAFF] border border-slate-200 hover:border-[#0052CC]/40 rounded-xl p-4 sm:p-5 text-left transition-all flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-[#EFF5FF] flex items-center justify-center shrink-0">
+                  {qt.icon}
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-bold text-slate-900 group-hover:text-[#0052CC] transition-colors truncate">
+                    {qt.title}
+                  </div>
+                  <div className="text-xs text-slate-500 mt-0.5 truncate">{qt.desc}</div>
+                </div>
               </div>
-              <div className="text-xs sm:text-sm text-slate-500">{item.label}</div>
-            </div>
+              <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#0052CC] group-hover:translate-x-0.5 transition-all shrink-0" />
+            </button>
           ))}
         </div>
       </div>
