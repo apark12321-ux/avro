@@ -1,276 +1,465 @@
-import { useState, type ReactNode } from 'react';
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  ShoppingBag,
-  Youtube,
-  FileText,
-  UserCheck,
-  GraduationCap,
-} from 'lucide-react';
-import type { TrackCategory } from './TrackCurriculum';
+import { useState } from 'react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import sellerImg from '../assets/images/course_online_seller_1796300018118.jpg';
+import youtubeImg from '../assets/images/course_youtube_creator_1796300018667.jpg';
+import blogImg from '../assets/images/course_blog_adsense_1796300019245.jpg';
+import heroMasterImg from '../assets/images/hero_ai_masterclass_1796300015508.jpg';
+import { type TrackCategory } from './TrackCurriculum';
+
+export type AIToolId = 'chatgpt' | 'gemini' | 'claude' | 'midjourney' | 'capcut';
 
 interface WebHeroProps {
   onSelectTrack: (track: TrackCategory) => void;
+  onSelectTool: (tool: AIToolId) => void;
+  onOpenDiagnosis: () => void;
   onOpenModal: (options?: { mode?: 'onboarding' | 'class'; track?: string }) => void;
 }
 
-interface HeroSlide {
+interface SpotlightTrack {
   id: string;
+  trackKey: TrackCategory;
   kicker: string;
-  titleLine1: string;
-  titleLine2: string;
+  title: string;
   subtitle: string;
   ctaLabel: string;
-  ctaAction: 'tracks' | 'onboarding' | 'lab';
-  secondaryLabel: string;
-  secondaryTarget: string;
-  image: string;
-  imageAlt: string;
-  meta: string[];
+  modalTrack: string;
+  previewImage: string;
+  miniCards: { label: string; sub: string; bg: string }[];
 }
 
-const HERO_SLIDES: HeroSlide[] = [
+const SPOTLIGHT_TRACKS: SpotlightTrack[] = [
   {
-    id: 'masterclass',
-    kicker: 'AI 수익화 마스터 클래스',
-    titleLine1: '왕초보도 첫 수익까지,',
-    titleLine2: 'AI 수익화 기초 마스터',
-    subtitle: '온라인 셀러 · 유튜브 · 블로그 애드센스 실전 커리큘럼',
-    ctaLabel: '맞춤 클래스 보기',
-    ctaAction: 'tracks',
-    secondaryLabel: '30초 트랙 진단',
-    secondaryTarget: 'diagnosis',
-    image: '/src/assets/images/hero_ai_masterclass_1796300015508.jpg',
-    imageAlt: 'AI 수익화 마스터 클래스 학습 및 수익 성장 대시보드',
-    meta: ['왕초보 눈높이 3단계', '실습 템플릿 제공', '1:1 온보딩 연계'],
+    id: 'seller',
+    trackKey: 'seller',
+    kicker: '왕초보 · 온라인 커머스',
+    title: '온라인 셀러 마스터',
+    subtitle: 'AI로 시작하는 첫 스마트스토어·쿠팡 수익 구조',
+    ctaLabel: '셀러 커리큘럼 보기',
+    modalTrack: '온라인 셀러 (스마트스토어·쿠팡)',
+    previewImage: sellerImg,
+    miniCards: [
+      { label: '상품 소싱', sub: '키워드 발굴', bg: 'from-[#F59E0B] to-[#EA580C]' },
+      { label: '상세페이지', sub: 'AI 10분 완성', bg: 'from-[#3B82F6] to-[#1D4ED8]' },
+      { label: '첫 주문', sub: '1:1 온보딩', bg: 'from-[#10B981] to-[#047857]' },
+    ],
   },
   {
-    id: 'onboarding',
-    kicker: '1:1 온보딩 컨설팅',
-    titleLine1: '계정 세팅부터 첫 발행까지,',
-    titleLine2: '화면 보며 함께 완성',
-    subtitle: '도구 설치·스토어 개설·채널 세팅·애드센스 승인 밀착 코칭',
-    ctaLabel: '무료 온보딩 상담',
-    ctaAction: 'onboarding',
-    secondaryLabel: '진행 절차 확인',
-    secondaryTarget: 'onboarding',
-    image: '/src/assets/images/course_online_seller_1796300018118.jpg',
-    imageAlt: '온라인 셀러 상세페이지 및 스토어 1:1 온보딩 실습 환경',
-    meta: ['초기 세팅 대행·코칭', '실전 과제 피드백', '수익 구조 점검'],
+    id: 'youtube',
+    trackKey: 'youtube',
+    kicker: '얼굴 노출 없는 영상 수익화',
+    title: '유튜브 · 쇼츠 크리에이터',
+    subtitle: '기획·대본·영상 편집까지 AI로 완성하는 채널 운영',
+    ctaLabel: '유튜브 커리큘럼 보기',
+    modalTrack: '유튜브 · 쇼츠 크리에이터',
+    previewImage: youtubeImg,
+    miniCards: [
+      { label: '3초 후킹', sub: '쇼츠 대본', bg: 'from-[#EF4444] to-[#B91C1C]' },
+      { label: 'AI 보이스', sub: '영상 자동화', bg: 'from-[#8B5CF6] to-[#6D28D9]' },
+      { label: '수익 창출', sub: '조회수 설계', bg: 'from-[#F59E0B] to-[#D97706]' },
+    ],
   },
   {
-    id: 'lab',
-    kicker: 'AI 수익화 실습실',
-    titleLine1: '이론보다 바로 실전,',
-    titleLine2: '수익화 프롬프트 워크벤치',
-    subtitle: '상세페이지 카피·유튜브 대본·애드센스 SEO 글쓰기 즉시 체험',
-    ctaLabel: '실습실 체험하기',
-    ctaAction: 'lab',
-    secondaryLabel: '전체 커리큘럼',
-    secondaryTarget: 'tracks',
-    image: '/src/assets/images/course_blog_adsense_1796300019245.jpg',
-    imageAlt: '블로그 애드센스 SEO 글쓰기 및 AI 수익화 실습 화면',
-    meta: ['상세페이지 구조화', '쇼츠·롱폼 대본', 'SEO 포스팅 설계'],
+    id: 'blog',
+    trackKey: 'blog',
+    kicker: '글쓰기 · 검색 최적화 수익화',
+    title: '블로그 애드센스 완결',
+    subtitle: '구글 SEO 최적화 글쓰기로 만드는 자동 달러 수익',
+    ctaLabel: '블로그 커리큘럼 보기',
+    modalTrack: '블로그 애드센스 · SEO 수익화',
+    previewImage: blogImg,
+    miniCards: [
+      { label: '애드센스', sub: '승인 세팅', bg: 'from-[#10B981] to-[#059669]' },
+      { label: '황금 키워드', sub: '검색 유입', bg: 'from-[#0EA5E9] to-[#0369A1]' },
+      { label: 'SEO 발행', sub: '자동화 루틴', bg: 'from-[#6366F1] to-[#4338CA]' },
+    ],
+  },
+  {
+    id: 'starter',
+    trackKey: 'ebook',
+    kicker: '직장인 · 시니어 · N잡 입문',
+    title: 'AI 부업 첫걸음',
+    subtitle: '컴퓨터 기초부터 AI 전자책·디지털 상품 첫 판매까지',
+    ctaLabel: '입문 커리큘럼 보기',
+    modalTrack: '전자책 · 디지털 상품 판매',
+    previewImage: heroMasterImg,
+    miniCards: [
+      { label: 'AI 기초', sub: '계정 세팅', bg: 'from-[#EC4899] to-[#BE185D]' },
+      { label: '전자책', sub: '목차·집필', bg: 'from-[#3B5BFF] to-[#1D4ED8]' },
+      { label: '온보딩', sub: '1:1 밀착 코칭', bg: 'from-[#14B8A6] to-[#0F766E]' },
+    ],
   },
 ];
 
-export default function WebHero({ onSelectTrack, onOpenModal }: WebHeroProps) {
-  const [slideIndex, setSlideIndex] = useState(0);
-  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+const AI_TOOLS: { id: AIToolId; name: string; color: string; badge: string }[] = [
+  { id: 'chatgpt', name: 'ChatGPT', color: '#111827', badge: 'GPT' },
+  { id: 'gemini', name: 'Gemini', color: '#2563EB', badge: 'GEM' },
+  { id: 'claude', name: 'Claude', color: '#D97757', badge: 'CLD' },
+  { id: 'midjourney', name: 'Midjourney', color: '#7C3AED', badge: 'MID' },
+  { id: 'capcut', name: 'CapCut', color: '#0F766E', badge: 'CAP' },
+];
 
-  const currentSlide = HERO_SLIDES[slideIndex];
+function ToolGlyph({ id }: { id: AIToolId }) {
+  if (id === 'chatgpt') {
+    return (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="#111827" strokeWidth="1.8" />
+        <path d="M12 6v12M6.8 9l10.4 6M17.2 9L6.8 15" stroke="#111827" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (id === 'gemini') {
+    return (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 3C12 8.2 15.8 12 21 12C15.8 12 12 15.8 12 21C12 15.8 8.2 12 3 12C8.2 12 12 8.2 12 3Z"
+          fill="url(#gemGrad)"
+        />
+        <defs>
+          <linearGradient id="gemGrad" x1="3" y1="3" x2="21" y2="21">
+            <stop stopColor="#4285F4" />
+            <stop offset="0.5" stopColor="#8B5CF6" />
+            <stop offset="1" stopColor="#06B6D4" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+  if (id === 'claude') {
+    return (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"
+          stroke="#D97757"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+  if (id === 'midjourney') {
+    return (
+      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 17C8 14 9 8 11 5c2 3 3 9 2 12H5Z" fill="#7C3AED" />
+        <path d="M13 17c1.5-2.5 2-6.5 3.5-9 1.5 2.5 2.5 6.5 2.5 9h-6Z" fill="#EC4899" />
+      </svg>
+    );
+  }
+  return (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <rect x="3" y="6" width="18" height="12" rx="3" stroke="#0F766E" strokeWidth="1.8" />
+      <path d="M10 9.5l5 2.5-5 2.5v-5Z" fill="#0F766E" />
+    </svg>
+  );
+}
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
+export default function WebHero({
+  onSelectTrack,
+  onSelectTool,
+  onOpenDiagnosis,
+  onOpenModal,
+}: WebHeroProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const active = SPOTLIGHT_TRACKS[activeIndex];
+
+  const handleGoToCurriculum = (trackKey: TrackCategory) => {
+    onSelectTrack(trackKey);
+    const el = document.getElementById('curriculum');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handlePrimaryCta = (action: HeroSlide['ctaAction']) => {
-    if (action === 'onboarding') {
-      onOpenModal({ mode: 'onboarding' });
-    } else if (action === 'lab') {
-      scrollTo('practice-lab');
-    } else {
-      scrollTo('tracks');
-    }
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev === 0 ? SPOTLIGHT_TRACKS.length - 1 : prev - 1));
   };
 
-  const prevSlide = () =>
-    setSlideIndex((prev) => (prev === 0 ? HERO_SLIDES.length - 1 : prev - 1));
-  const nextSlide = () =>
-    setSlideIndex((prev) => (prev === HERO_SLIDES.length - 1 ? 0 : prev + 1));
-
-  const quickTracks: Array<{
-    title: string;
-    desc: string;
-    icon: ReactNode;
-    onClick: () => void;
-  }> = [
-    {
-      title: '온라인 셀러',
-      desc: '소싱 · 상세페이지 · AI 마케팅',
-      icon: <ShoppingBag className="w-5 h-5 text-[#0052CC]" />,
-      onClick: () => {
-        onSelectTrack('seller');
-        scrollTo('tracks');
-      },
-    },
-    {
-      title: '유튜브 크리에이터',
-      desc: '무노출 쇼츠 · 대본 · AI 영상',
-      icon: <Youtube className="w-5 h-5 text-[#0052CC]" />,
-      onClick: () => {
-        onSelectTrack('youtube');
-        scrollTo('tracks');
-      },
-    },
-    {
-      title: '블로그 애드센스',
-      desc: 'SEO 글쓰기 · 승인 · 수익화',
-      icon: <FileText className="w-5 h-5 text-[#0052CC]" />,
-      onClick: () => {
-        onSelectTrack('blog');
-        scrollTo('tracks');
-      },
-    },
-    {
-      title: '1:1 온보딩 컨설팅',
-      desc: '왕초보 초기 세팅 밀착 코칭',
-      icon: <UserCheck className="w-5 h-5 text-[#0052CC]" />,
-      onClick: () => onOpenModal({ mode: 'onboarding' }),
-    },
-  ];
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev === SPOTLIGHT_TRACKS.length - 1 ? 0 : prev + 1));
+  };
 
   return (
-    <section className="pt-22 pb-14 md:pt-24 md:pb-16 bg-[#F4F7FB]">
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        {/* Main Banner Frame (ebsai.co.kr signature carousel card) */}
-        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* Left Copy Zone */}
-            <div className="lg:col-span-6 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+    <section
+      id="hero-tracks"
+      className="w-full bg-gradient-to-b from-[#D5E3FF] via-[#E1EBFF] to-[#EBF2FF] pt-7 pb-9 overflow-hidden"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
+        {/* 5-Card Horizontal Showcase Row (Exact ebsai.co.kr Hero Geometry) */}
+        <div className="flex items-stretch justify-center gap-4 lg:gap-5">
+          {/* Card 1 (Far Left): 왕초보 입문 */}
+          <button
+            type="button"
+            onClick={() => setActiveIndex(3)}
+            className={`hidden xl:flex flex-col justify-between text-left w-[196px] h-[306px] rounded-2xl bg-white p-5 shadow-[0_6px_20px_rgba(37,56,120,0.07)] hover:-translate-y-1 transition-all cursor-pointer shrink-0 border ${
+              activeIndex === 3 ? 'border-[#303E9F] ring-2 ring-[#303E9F]/20' : 'border-white'
+            }`}
+          >
+            <div>
+              <div className="text-[11px] font-bold text-[#3B5BFF] mb-1">왕초보 · N잡 입문</div>
+              <h2 className="text-[17px] font-extrabold text-[#111827] leading-snug mb-1.5">
+                AI 부업 첫걸음
+              </h2>
+              <p className="text-[12px] text-[#6B7280] leading-relaxed">
+                하루 1시간으로 시작하는 AI 수익화 기초
+              </p>
+            </div>
+            {/* Clean Vector Visual */}
+            <div className="w-full h-[126px] rounded-xl bg-[#F5F7FF] flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 160 110" className="w-full h-full p-3" fill="none" aria-hidden="true">
+                <rect x="22" y="18" width="116" height="72" rx="10" fill="#FFFFFF" stroke="#DBE4FF" strokeWidth="2" />
+                <rect x="34" y="32" width="44" height="8" rx="4" fill="#3B5BFF" />
+                <rect x="34" y="47" width="90" height="6" rx="3" fill="#CBD5E1" />
+                <rect x="34" y="59" width="68" height="6" rx="3" fill="#E2E8F0" />
+                <circle cx="116" cy="70" r="14" fill="#FDE68A" />
+                <path d="M111 70l3.5 3.5 6.5-6.5" stroke="#B45309" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          </button>
+
+          {/* Card 2 (Inner Left): AI 역량 진단 with SVG Pentagon Radar Chart */}
+          <button
+            type="button"
+            onClick={onOpenDiagnosis}
+            className="hidden lg:flex flex-col justify-between text-left w-[196px] h-[306px] rounded-2xl bg-white p-5 shadow-[0_6px_20px_rgba(37,56,120,0.07)] hover:-translate-y-1 transition-all cursor-pointer shrink-0 border border-white hover:border-[#3B5BFF]/40"
+          >
+            <div>
+              <div className="text-[11px] font-bold text-[#3B5BFF] mb-1">30초 무료 테스트</div>
+              <h2 className="text-[17px] font-extrabold text-[#111827] leading-snug mb-1.5">
+                AI 역량 진단
+              </h2>
+              <p className="text-[12px] text-[#6B7280] leading-relaxed">
+                나에게 맞는 AI 수익 트랙의 시작
+              </p>
+            </div>
+            {/* Pentagon Radar Chart SVG (Direct visual match to ebsai.co.kr Card 2) */}
+            <div className="w-full h-[132px] flex items-center justify-center">
+              <svg viewBox="0 0 140 120" className="w-[132px] h-[116px]" fill="none" aria-hidden="true">
+                <polygon points="70,12 118,46 100,102 40,102 22,46" stroke="#CBD5E1" strokeWidth="1" fill="#F8FAFC" />
+                <polygon points="70,27 103,51 91,90 49,90 37,51" stroke="#E2E8F0" strokeWidth="1" />
+                <polygon points="70,42 88,56 81,78 59,78 52,56" stroke="#E2E8F0" strokeWidth="1" />
+                <line x1="70" y1="12" x2="70" y2="62" stroke="#E2E8F0" strokeWidth="1" />
+                <line x1="118" y1="46" x2="70" y2="62" stroke="#E2E8F0" strokeWidth="1" />
+                <line x1="100" y1="102" x2="70" y2="62" stroke="#E2E8F0" strokeWidth="1" />
+                <line x1="40" y1="102" x2="70" y2="62" stroke="#E2E8F0" strokeWidth="1" />
+                <line x1="22" y1="46" x2="70" y2="62" stroke="#E2E8F0" strokeWidth="1" />
+                {/* Active Blue Data Polygon */}
+                <polygon
+                  points="70,20 108,52 88,92 48,88 34,50"
+                  fill="#4F70FF"
+                  fillOpacity="0.62"
+                  stroke="#3048D8"
+                  strokeWidth="1.8"
+                />
+                <circle cx="70" cy="20" r="2.8" fill="#3048D8" />
+                <circle cx="108" cy="52" r="2.8" fill="#3048D8" />
+                <circle cx="88" cy="92" r="2.8" fill="#3048D8" />
+                <circle cx="48" cy="88" r="2.8" fill="#3048D8" />
+                <circle cx="34" cy="50" r="2.8" fill="#3048D8" />
+                <text x="70" y="9" textAnchor="middle" fontSize="8" fill="#64748B" fontWeight="600">셀러</text>
+                <text x="126" y="48" textAnchor="middle" fontSize="8" fill="#64748B" fontWeight="600">영상</text>
+                <text x="108" y="114" textAnchor="middle" fontSize="8" fill="#64748B" fontWeight="600">SEO</text>
+                <text x="32" y="114" textAnchor="middle" fontSize="8" fill="#64748B" fontWeight="600">기획</text>
+                <text x="14" y="48" textAnchor="middle" fontSize="8" fill="#64748B" fontWeight="600">실행</text>
+              </svg>
+            </div>
+          </button>
+
+          {/* Card 3 (CENTER SPOTLIGHT): Deep Royal Indigo Wide Showcase Card */}
+          <div className="relative w-full max-w-[610px] min-h-[306px] rounded-2xl bg-gradient-to-br from-[#2C3A8C] via-[#3444A5] to-[#4352B8] text-white p-6 sm:p-7 shadow-[0_14px_36px_rgba(44,58,140,0.28)] flex flex-col justify-between overflow-hidden shrink-0">
+            {/* Subtle decorative geometric aura inside indigo spotlight */}
+            <div
+              className="pointer-events-none absolute -right-14 -top-14 w-56 h-56 rounded-full bg-white/8"
+              aria-hidden="true"
+            />
+
+            {/* Top Row: Text + Carousel Controls */}
+            <div className="relative z-10 flex items-start justify-between gap-4">
               <div>
-                <div className="flex items-center justify-between gap-4 mb-6">
-                  <span className="text-xs font-bold text-[#0052CC] tracking-tight">
-                    {currentSlide.kicker}
-                  </span>
-                  <span className="font-mono tabular-nums text-xs text-slate-400">
-                    0{slideIndex + 1} / 0{HERO_SLIDES.length}
-                  </span>
+                <div className="text-[12px] font-semibold text-[#C7D2FE] mb-1">
+                  {active.kicker}
                 </div>
-
-                <h1 className="text-[2rem] sm:text-[2.6rem] lg:text-[2.95rem] font-extrabold tracking-tight text-slate-900 leading-[1.18] text-balance mb-4">
-                  {currentSlide.titleLine1}
-                  <br />
-                  <span className="text-[#0052CC]">{currentSlide.titleLine2}</span>
+                <h1 className="text-[24px] sm:text-[28px] font-black tracking-tight leading-tight text-white">
+                  {active.title}
                 </h1>
-
-                <p className="text-[15px] sm:text-base text-slate-600 leading-relaxed mb-7">
-                  {currentSlide.subtitle}
+                <p className="text-[13px] sm:text-[14px] text-[#E0E7FF] mt-1.5 leading-relaxed">
+                  {active.subtitle}
                 </p>
-
-                {/* Primary CTA + Text Secondary */}
-                <div className="flex flex-wrap items-center gap-4 mb-8">
-                  <button
-                    type="button"
-                    onClick={() => handlePrimaryCta(currentSlide.ctaAction)}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0052CC] hover:bg-[#003F9E] text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    <span>{currentSlide.ctaLabel}</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(currentSlide.secondaryTarget)}
-                    className="text-sm font-semibold text-slate-700 hover:text-[#0052CC] underline underline-offset-4 decoration-slate-300 hover:decoration-[#0052CC] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                  >
-                    {currentSlide.secondaryLabel}
-                  </button>
-                </div>
               </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="이전 트랙"
+                  className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="다음 트랙"
+                  className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
 
-              {/* Bottom Unboxed Metadata + Carousel Controls */}
-              <div className="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500">
-                  {currentSlide.meta.map((item, idx) => (
-                    <span key={item} className="inline-flex items-center gap-2">
-                      <span>{item}</span>
-                      {idx < currentSlide.meta.length - 1 && (
-                        <span aria-hidden="true" className="text-slate-300">·</span>
-                      )}
-                    </span>
+            {/* Bottom Split inside Indigo Card: Left 3 Mini Track Cards + Right Preview Photo & Actions */}
+            <div className="relative z-10 mt-5 grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+              {/* Left 3 mini cards (replicates the 3 vivid mini book/module cards inside ebsai's center indigo box) */}
+              <div className="sm:col-span-7 flex flex-col gap-3">
+                <div className="grid grid-cols-3 gap-2">
+                  {active.miniCards.map((mc) => (
+                    <div
+                      key={mc.label}
+                      className={`rounded-xl bg-gradient-to-br ${mc.bg} p-2.5 text-white shadow-sm`}
+                    >
+                      <div className="text-[10px] font-medium text-white/85">{mc.sub}</div>
+                      <div className="text-[12px] font-extrabold mt-0.5 leading-tight">
+                        {mc.label}
+                      </div>
+                    </div>
                   ))}
                 </div>
-
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    onClick={prevSlide}
-                    aria-label="이전 배너"
-                    className="w-8 h-8 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                    onClick={() => handleGoToCurriculum(active.trackKey)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white text-[#2C3A8C] text-xs font-extrabold hover:bg-[#EEF2FF] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <ChevronLeft className="w-4 h-4" />
+                    {active.ctaLabel}
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
-                    onClick={nextSlide}
-                    aria-label="다음 배너"
-                    className="w-8 h-8 rounded-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors cursor-pointer"
+                    onClick={() =>
+                      onOpenModal({ mode: 'onboarding', track: active.modalTrack })
+                    }
+                    className="inline-flex items-center px-3.5 py-2 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <ChevronRight className="w-4 h-4" />
+                    1:1 온보딩 상담
                   </button>
                 </div>
               </div>
-            </div>
 
-            {/* Right Editorial Visual Zone */}
-            <div className="lg:col-span-6 bg-slate-100 border-t lg:border-t-0 lg:border-l border-slate-200 min-h-[240px] sm:min-h-[320px] lg:min-h-[400px] relative">
-              {!failedImages[currentSlide.id] ? (
-                <img
-                  src={currentSlide.image}
-                  alt={currentSlide.imageAlt}
-                  referrerPolicy="no-referrer"
-                  onError={() =>
-                    setFailedImages((prev) => ({ ...prev, [currentSlide.id]: true }))
-                  }
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-8 text-slate-400">
-                  <GraduationCap className="w-10 h-10 mb-2 text-slate-300" />
-                  <span className="text-sm font-medium text-slate-500">AVRO AI Master Class</span>
+              {/* Right Visual Card Preview */}
+              <div className="sm:col-span-5 hidden sm:block">
+                <div className="aspect-[4/3] rounded-xl overflow-hidden border border-white/20 shadow-md bg-[#1E296B]">
+                  <img
+                    src={active.previewImage}
+                    alt={`${active.title} 대표 학습 화면`}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-              )}
+              </div>
             </div>
           </div>
+
+          {/* Card 4 (Inner Right): 유튜브 · 쇼츠 */}
+          <button
+            type="button"
+            onClick={() => setActiveIndex(1)}
+            className={`hidden lg:flex flex-col justify-between text-left w-[196px] h-[306px] rounded-2xl bg-white p-5 shadow-[0_6px_20px_rgba(37,56,120,0.07)] hover:-translate-y-1 transition-all cursor-pointer shrink-0 border ${
+              activeIndex === 1 ? 'border-[#303E9F] ring-2 ring-[#303E9F]/20' : 'border-white'
+            }`}
+          >
+            <div>
+              <div className="text-[11px] font-bold text-[#3B5BFF] mb-1">영상 크리에이터</div>
+              <h2 className="text-[17px] font-extrabold text-[#111827] leading-snug mb-1.5">
+                유튜브 · 쇼츠
+              </h2>
+              <p className="text-[12px] text-[#6B7280] leading-relaxed">
+                얼굴 없이 AI로 제작하는 수익형 채널
+              </p>
+            </div>
+            <div className="w-full h-[126px] rounded-xl bg-[#FFF5F5] flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 160 110" className="w-full h-full p-3" fill="none" aria-hidden="true">
+                <rect x="20" y="16" width="120" height="76" rx="12" fill="#FFFFFF" stroke="#FECACA" strokeWidth="2" />
+                <rect x="58" y="37" width="44" height="30" rx="8" fill="#EF4444" />
+                <polygon points="75,45 89,52 75,59" fill="#FFFFFF" />
+                <rect x="34" y="75" width="92" height="5" rx="2.5" fill="#FEE2E2" />
+                <rect x="34" y="75" width="54" height="5" rx="2.5" fill="#EF4444" />
+              </svg>
+            </div>
+          </button>
+
+          {/* Card 5 (Far Right): 블로그 애드센스 */}
+          <button
+            type="button"
+            onClick={() => setActiveIndex(2)}
+            className={`hidden xl:flex flex-col justify-between text-left w-[196px] h-[306px] rounded-2xl bg-white p-5 shadow-[0_6px_20px_rgba(37,56,120,0.07)] hover:-translate-y-1 transition-all cursor-pointer shrink-0 border ${
+              activeIndex === 2 ? 'border-[#303E9F] ring-2 ring-[#303E9F]/20' : 'border-white'
+            }`}
+          >
+            <div>
+              <div className="text-[11px] font-bold text-[#3B5BFF] mb-1">검색 유입 · SEO</div>
+              <h2 className="text-[17px] font-extrabold text-[#111827] leading-snug mb-1.5">
+                블로그 애드센스
+              </h2>
+              <p className="text-[12px] text-[#6B7280] leading-relaxed">
+                AI로 설계하는 자동 달러 수익 파이프라인
+              </p>
+            </div>
+            <div className="w-full h-[126px] rounded-xl bg-[#ECFDF5] flex items-center justify-center overflow-hidden">
+              <svg viewBox="0 0 160 110" className="w-full h-full p-3" fill="none" aria-hidden="true">
+                <rect x="24" y="16" width="112" height="78" rx="10" fill="#FFFFFF" stroke="#A7F3D0" strokeWidth="2" />
+                <rect x="36" y="28" width="52" height="7" rx="3.5" fill="#10B981" />
+                <rect x="36" y="42" width="88" height="5" rx="2.5" fill="#D1FAE5" />
+                <rect x="36" y="53" width="76" height="5" rx="2.5" fill="#D1FAE5" />
+                <path d="M38 80l22-14 18 8 28-20 16 10" stroke="#059669" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </div>
+          </button>
         </div>
 
-        {/* 4-Column Quick Track Launch Bar (ebsai.co.kr quick curation strip) */}
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {quickTracks.map((qt) => (
+        {/* Mobile Track Quick Tabs */}
+        <div className="flex lg:hidden items-center justify-center gap-2 mt-4 overflow-x-auto pb-1">
+          {SPOTLIGHT_TRACKS.map((track, idx) => (
             <button
-              key={qt.title}
+              key={track.id}
               type="button"
-              onClick={qt.onClick}
-              className="group bg-white hover:bg-[#F8FAFF] border border-slate-200 hover:border-[#0052CC]/40 rounded-xl p-4 sm:p-5 text-left transition-all flex items-center justify-between gap-3 cursor-pointer"
+              onClick={() => setActiveIndex(idx)}
+              className={`px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                activeIndex === idx
+                  ? 'bg-[#2C3A8C] text-white'
+                  : 'bg-white text-[#374151] border border-[#DCE4F5]'
+              }`}
             >
-              <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-10 h-10 rounded-lg bg-[#EFF5FF] flex items-center justify-center shrink-0">
-                  {qt.icon}
-                </div>
-                <div className="min-w-0">
-                  <div className="text-sm font-bold text-slate-900 group-hover:text-[#0052CC] transition-colors truncate">
-                    {qt.title}
-                  </div>
-                  <div className="text-xs text-slate-500 mt-0.5 truncate">{qt.desc}</div>
-                </div>
-              </div>
-              <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-[#0052CC] group-hover:translate-x-0.5 transition-all shrink-0" />
+              {track.title}
             </button>
           ))}
+          <button
+            type="button"
+            onClick={onOpenDiagnosis}
+            className="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap bg-[#EFF4FF] text-[#3B5BFF] border border-[#C7D7FE] cursor-pointer"
+          >
+            AI 역량 진단
+          </button>
+        </div>
+
+        {/* Centered White Horizontal AI Tools Bar (Exact ebsai.co.kr "AI 도구" strip) */}
+        <div className="max-w-[780px] mx-auto mt-6 bg-white rounded-2xl shadow-[0_6px_24px_rgba(44,58,140,0.08)] px-5 sm:px-7 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <span className="w-7 h-7 rounded-lg bg-[#FEF3C7] text-[#D97706] flex items-center justify-center font-black text-xs">
+              AI
+            </span>
+            <span className="text-[14px] font-extrabold text-[#111827] whitespace-nowrap">
+              AI 도구
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2 sm:gap-5">
+            {AI_TOOLS.map((tool) => (
+              <button
+                key={tool.id}
+                type="button"
+                onClick={() => onSelectTool(tool.id)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-[#F3F6FF] transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <ToolGlyph id={tool.id} />
+                <span className="text-[13px] font-bold text-[#1F2937]">{tool.name}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
