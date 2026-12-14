@@ -1,42 +1,94 @@
+@import url('https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css');
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nanum+Brush+Script&family=Nunito+Sans:wght@600;700;800;900&family=Outfit:wght@700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-serif: "Noto Serif KR", Georgia, Cambria, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Spoqa Han Sans Neo", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Nunito Sans", "Spoqa Han Sans Neo", sans-serif;
+  --font-brand: "Outfit", "Pretendard Variable", sans-serif;
+  --font-brush: "Nanum Brush Script", "Caveat", cursive;
+  --font-script: "Caveat", "Nanum Brush Script", cursive;
+  --color-inseq-pink: #F54090;
+  --color-inseq-pink-dark: #ED237C;
+  --color-inseq-navy: #171F30;
+  --color-inseq-surface: #F7F9FC;
+  --color-inseq-gray: #F3F4F6;
+  --color-lime-acid: #BBFF1A;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: #FFFFFF;
 }
 
 html, body {
   font-family: var(--font-sans);
-  color: #0F172A;
+  color: #111827;
   background-color: #FFFFFF;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   word-break: keep-all;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.font-editorial-serif {
-  font-family: var(--font-serif);
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-brand {
+  font-family: var(--font-brand);
+}
+
+.font-brush {
+  font-family: var(--font-brush);
+  letter-spacing: -0.01em;
+}
+
+.font-script {
+  font-family: var(--font-script);
+  letter-spacing: 0;
 }
 
 .text-balance {
   text-wrap: balance;
 }
 
-/* Refined light scrollbars */
+/* Authentic inseq.co.kr magenta-violet-blue gradient typography on #000 surfaces */
+.text-inseq-gradient {
+  background: linear-gradient(90deg, #F54090 0%, #A855F7 50%, #3B82F6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Preserved /campaign archive acid-lime highlighter stroke */
+.lime-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+}
+
+.lime-highlight::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 0.06em;
+  height: 0.34em;
+  background-color: #BBFF1A;
+  z-index: -1;
+  border-radius: 9999px 6px 9999px 8px;
+  transform: rotate(-0.8deg);
+}
+
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: #F3F4F6;
 }
 ::-webkit-scrollbar-thumb {
   background: #CBD5E1;

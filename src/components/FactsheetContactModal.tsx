@@ -134,31 +134,31 @@ export default function FactsheetContactModal({
 
         {isSuccess ? (
           <div className="text-center py-6">
-            <div className="w-11 h-11 bg-[#EFF5FF] text-[#0052CC] flex items-center justify-center mx-auto mb-4 rounded-full">
+            <div className="w-12 h-12 bg-[#BBFF1A] text-[#111111] flex items-center justify-center mx-auto mb-4 rounded-full">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 mb-1.5">
-              신청이 접수되었습니다
+            <h3 className="text-lg font-black text-[#111111] mb-1.5">
+              사전 신청이 접수되었습니다
             </h3>
-            <p className="text-sm text-slate-600 mb-5 leading-relaxed">
-              남겨주신 트랙과 현재 수준을 확인한 뒤 빠르게 온보딩 일정을 안내해 드리겠습니다.
+            <p className="text-sm text-[#52525B] mb-5 leading-relaxed">
+              남겨주신 트랙과 현재 수준을 확인한 뒤 24시간 내에 1:1 온보딩 일정을 안내해 드리겠습니다.
             </p>
-            <div className="bg-[#F4F7FB] border border-slate-200 rounded-lg p-3.5 text-xs text-slate-600 mb-6 text-left space-y-1">
+            <div className="bg-[#F4F5F7] border border-black/8 rounded-xl p-3.5 text-xs text-[#3F3F46] mb-6 text-left space-y-1">
               <div>
-                <span className="font-semibold text-slate-900">신청자:</span> {formData.name}
+                <span className="font-bold text-[#111111]">신청자:</span> {formData.name}
               </div>
               <div>
-                <span className="font-semibold text-slate-900">신청 항목:</span> {formData.programType}
+                <span className="font-bold text-[#111111]">신청 항목:</span> {formData.programType}
               </div>
               <div>
-                <span className="font-semibold text-slate-900">관심 트랙:</span> {formData.track}
+                <span className="font-bold text-[#111111]">관심 트랙:</span> {formData.track}
               </div>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 bg-[#0052CC] hover:bg-[#003F9E] text-white font-semibold rounded-lg text-sm cursor-pointer transition-colors"
+              className="px-7 py-2.5 bg-[#111111] hover:bg-[#27272A] text-[#BBFF1A] font-black rounded-full text-sm cursor-pointer transition-colors"
             >
               확인
             </button>
@@ -166,12 +166,12 @@ export default function FactsheetContactModal({
         ) : (
           <div>
             <div className="mb-6 pr-6">
-              <div className="text-xs font-bold text-[#0052CC] mb-1">
-                {defaultMode === 'onboarding' ? '1:1 온보딩 컨설팅' : '마스터 클래스 수강 문의'}
+              <div className="inline-block bg-[#BBFF1A] text-[#111111] px-2.5 py-0.5 rounded text-[11px] font-black mb-2">
+                {defaultMode === 'onboarding' ? '1:1 무료 온보딩' : '에이브로 마스터 플랜'}
               </div>
-              <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-[22px] font-black text-[#111111] tracking-tight">
                 {defaultMode === 'onboarding'
-                  ? 'AI 수익화 무료 온보딩 상담'
+                  ? '에이브로 사전 신청하기'
                   : '왕초보 마스터 클래스 신청'}
               </h2>
             </div>
@@ -277,9 +277,9 @@ export default function FactsheetContactModal({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 rounded-lg bg-[#0052CC] hover:bg-[#003F9E] text-white font-semibold text-sm transition-colors cursor-pointer disabled:opacity-60"
+                className="w-full py-3.5 rounded-full bg-[#BBFF1A] hover:bg-[#AEF212] text-[#111111] font-black text-[15px] transition-colors cursor-pointer disabled:opacity-60 shadow-sm"
               >
-                {isSubmitting ? '접수 중...' : '신청하기'}
+                {isSubmitting ? '접수 중...' : '사전 신청 완료하기'}
               </button>
             </form>
           </div>

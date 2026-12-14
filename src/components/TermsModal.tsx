@@ -88,7 +88,7 @@ export default function TermsModal({ isOpen, type, onClose }: TermsModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 bg-[#0052CC] hover:bg-[#003F9E] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+            className="px-6 py-2 bg-[#111111] hover:bg-[#27272A] text-[#BBFF1A] text-xs font-black rounded-full transition-colors cursor-pointer"
           >
             확인
           </button>
