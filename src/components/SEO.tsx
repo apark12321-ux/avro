@@ -44,14 +44,6 @@ export const DEFAULT_STRUCTURED_DATA = {
       email: 'ceo@avro.co.kr',
       description:
         '2016년 설립. AI 전문 기획·제작·개발부터 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA까지 바로 쓰는 결과를 만드는 주식회사 에이브로입니다.',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '청라에메랄드로 99',
-        addressLocality: '인천광역시 서구',
-        addressRegion: '인천광역시',
-        addressCountry: 'KR',
-      },
-      geo: { '@type': 'GeoCoordinates', latitude: 37.5342, longitude: 126.6534 },
       areaServed: 'KR',
       knowsAbout: ['AI 기획', 'AI 에이전트', 'RAG', '웹사이트 제작', '어드민 개발', 'CMS', 'AI 유튜브 온보딩', '플랫폼 QA', '이러닝 플랫폼'],
       openingHoursSpecification: {

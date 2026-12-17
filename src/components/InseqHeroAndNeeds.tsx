@@ -10,28 +10,28 @@ const TRUSTED_PARTNERS = [
     name: 'EBS',
     note: '7년 연속 협력',
     logo: '/logos/ebs.png',
-    logoHeight: 'h-[24px]',
+    logoHeight: 'h-[34px]',
     showWordmark: false,
   },
   {
     name: '미래엔',
     note: '3년 연속 웹 · AI QA',
     logo: '/logos/miraen.svg',
-    logoHeight: 'h-[21px]',
+    logoHeight: 'h-[30px]',
     showWordmark: false,
   },
   {
     name: '웅진씽크빅',
     note: '평가 콘텐츠 파트너',
     logo: '/logos/woongjin.svg',
-    logoHeight: 'h-[28px]',
+    logoHeight: 'h-[40px]',
     showWordmark: false,
   },
   {
     name: 'MathHWP',
     note: '수식 AI 플랫폼',
     logo: '/logos/mathhwp.png',
-    logoHeight: 'h-[26px]',
+    logoHeight: 'h-[37px]',
     showWordmark: true,
   },
 ];
@@ -78,7 +78,7 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             {/* Left: Clear AI Agency Value Proposition */}
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <div className="text-[13px] font-semibold text-[#F54090] mb-4">
+              <div className="text-[14.5px] font-semibold text-[#F54090] mb-4">
                 Since 2016 · AI Planning · Production · Engineering
               </div>
 
@@ -90,7 +90,7 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
                 바로 쓰는 결과를 만듭니다.
               </h1>
 
-              <p className="mt-6 text-[16px] text-[#64748B] leading-[1.7] max-w-[450px]">
+              <p className="mt-6 text-[17px] text-[#64748B] leading-[1.7] max-w-[450px]">
                 <strong className="text-[#0F172A] font-semibold">AI 에이전트 · 웹사이트 · 어드민 · AI 유튜브 온보딩</strong>까지 —
                 10년의 플랫폼 실무 경험으로 단순하고 확실하게 구현합니다.
               </p>
@@ -99,14 +99,14 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
                 <button
                   type="button"
                   onClick={() => onJumpToConsult('프로젝트 턴키 의뢰')}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[14.5px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[16px] font-bold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>프로젝트 문의하기</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
                   href="#service"
-                  className="inline-flex items-center px-6 py-3.5 rounded-full border border-[#E2E8F0] hover:border-[#0F172A] text-[#334155] hover:text-[#0F172A] text-[14.5px] font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center px-6 py-3.5 rounded-full border border-[#E2E8F0] hover:border-[#0F172A] text-[#334155] hover:text-[#0F172A] text-[16px] font-semibold transition-colors whitespace-nowrap"
                 >
                   서비스 살펴보기
                 </a>
@@ -157,15 +157,15 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
                   <img
                     src={partner.logo}
                     alt={`${partner.name} 공식 로고`}
-                    className={`${partner.logoHeight} w-auto max-w-[138px] object-contain object-left`}
+                    className={`${partner.logoHeight} w-auto max-w-[190px] object-contain object-left`}
                   />
                   {partner.showWordmark && (
-                    <span className="font-display text-[17px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                    <span className="font-display text-[18px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
                       {partner.name}
                     </span>
                   )}
                 </div>
-                <div className="mt-2 text-[13px] text-[#64748B]">{partner.note}</div>
+                <div className="mt-2 text-[14.5px] text-[#64748B]">{partner.note}</div>
               </div>
             ))}
           </div>
@@ -175,7 +175,7 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
         <div className="w-full bg-[#090B10] text-white py-15 sm:py-18">
           <div className="max-w-[1160px] mx-auto px-5 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <div className="text-[13px] font-semibold text-white/45 mb-3">Our Focus</div>
+              <div className="text-[14.5px] font-semibold text-white/45 mb-3">Our Focus</div>
               <h2 className="text-[26px] sm:text-[34px] font-extrabold leading-[1.32] tracking-[-0.035em]">
                 <span className="text-inseq-gradient">
                   복잡한 AI와 웹 기술,
@@ -183,7 +183,7 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
                 </span>
               </h2>
             </div>
-            <p className="text-[15px] text-white/65 leading-[1.7] max-w-[410px]">
+            <p className="text-[16.5px] text-white/65 leading-[1.7] max-w-[410px]">
               보여주기식 데모가 아니라, 실제 매출과 업무 효율로 이어지는 AI·웹·콘텐츠 시스템을 설계합니다.
             </p>
           </div>
@@ -194,7 +194,7 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
       <section id="needs" className="w-full bg-white py-22 sm:py-26 scroll-mt-[72px]">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="max-w-[520px] mb-12">
-            <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Why Us</div>
+            <div className="text-[14.5px] font-semibold text-[#F54090] mb-2.5">Why Us</div>
             <h2 className="text-[28px] sm:text-[36px] font-extrabold text-[#0F172A] leading-[1.26] tracking-[-0.035em]">
               기획 · 제작 · 개발을
               <br />
@@ -205,13 +205,13 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 border-t border-[#E2E8F0] pt-10">
             {CORE_PILLARS.map((item) => (
               <div key={item.num}>
-                <div className="font-display text-[13px] font-bold text-[#F54090] tabular-nums mb-3">
+                <div className="font-display text-[14.5px] font-bold text-[#F54090] tabular-nums mb-3">
                   {item.num}
                 </div>
-                <h3 className="text-[18.5px] font-bold tracking-[-0.025em] text-[#0F172A]">
+                <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[#0F172A]">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-[14.5px] text-[#64748B] leading-[1.7]">{item.desc}</p>
+                <p className="mt-2.5 text-[16px] text-[#64748B] leading-[1.7]">{item.desc}</p>
               </div>
             ))}
           </div>

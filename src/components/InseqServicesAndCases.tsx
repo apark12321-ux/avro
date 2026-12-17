@@ -130,7 +130,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: '플랫폼·운영',
     partner: 'EBS',
     partnerLogo: '/logos/ebs.png',
-    logoHeight: 'h-[20px]',
+    logoHeight: 'h-[29px]',
     period: '2019 ~ 2025 · 7년 연속',
     title: 'EBS 플랫폼 운영 대행 및 수학 콘텐츠 개발',
     summary:
@@ -150,7 +150,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: '웹·QA 검수',
     partner: '미래엔',
     partnerLogo: '/logos/miraen.svg',
-    logoHeight: 'h-[18px]',
+    logoHeight: 'h-[26px]',
     period: '2023 ~ 2025 · 3년 연속',
     title: '미래엔 브랜드 웹 유지관리 · AI 디지털교과서 QA',
     summary:
@@ -170,7 +170,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'AI·에듀테크',
     partner: '웅진씽크빅',
     partnerLogo: '/logos/woongjin.svg',
-    logoHeight: 'h-[24px]',
+    logoHeight: 'h-[35px]',
     period: '평가 콘텐츠 파트너',
     title: '웅진씽크빅 수학 시험지 · 평가 문항 및 해설 제작',
     summary:
@@ -190,7 +190,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'AI·에듀테크',
     partner: 'MathHWP',
     partnerLogo: '/logos/mathhwp.png',
-    logoHeight: 'h-[22px]',
+    logoHeight: 'h-[32px]',
     showWordmark: true,
     period: '수식 AI 조판 플랫폼',
     title: 'MathHWP 수식 AI 조판 플랫폼 (PDF → HWPX)',
@@ -254,15 +254,15 @@ const PortfolioCard: FC<PortfolioCardProps> = ({ project, onSelect }) => {
               <img
                 src={project.partnerLogo}
                 alt={`${project.partner} 공식 로고`}
-                className={`${project.logoHeight} w-auto max-w-[116px] object-contain object-left`}
+                className={`${project.logoHeight} w-auto max-w-[168px] object-contain object-left`}
               />
               {project.showWordmark && (
-                <span className="font-display text-[15px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                <span className="font-display text-[16.5px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
                   {project.partner}
                 </span>
               )}
             </div>
-            <span className="text-[12px] font-medium text-[#64748B] shrink-0">{project.period}</span>
+            <span className="text-[13px] font-medium text-[#64748B] shrink-0">{project.period}</span>
           </div>
 
           <h3 className="mt-4 text-[19px] sm:text-[20px] font-extrabold tracking-[-0.025em] leading-[1.36] text-[#0F172A] group-hover:text-[#F54090] transition-colors">
@@ -270,7 +270,7 @@ const PortfolioCard: FC<PortfolioCardProps> = ({ project, onSelect }) => {
           </h3>
         </div>
 
-        <div className="mt-5 pt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-3 text-[13px] font-semibold">
+        <div className="mt-5 pt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-3 text-[14.5px] font-semibold">
           <span className="text-[#64748B] truncate">{project.metrics}</span>
           <span className="inline-flex items-center gap-1 text-[#0F172A] group-hover:text-[#F54090] transition-colors shrink-0">
             <span>상세보기</span>
@@ -299,12 +299,12 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Services</div>
+              <div className="text-[14.5px] font-semibold text-[#F54090] mb-2.5">Services</div>
               <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.24] text-[#0F172A]">
                 핵심 서비스
               </h2>
             </div>
-            <p className="text-[15px] text-[#64748B] max-w-[400px] leading-[1.65]">
+            <p className="text-[16.5px] text-[#64748B] max-w-[400px] leading-[1.65]">
               AI 기획·개발부터 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA까지 필요한 범위만 선택할 수 있습니다.
             </p>
           </div>
@@ -314,11 +314,11 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
             <div className="md:col-span-2 bg-white rounded-[24px] p-7 sm:p-10 border border-[#E2E8F0]">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="max-w-[560px]">
-                  <div className="text-[12.5px] font-semibold text-[#F54090] mb-2">All-in-One Turnkey</div>
+                  <div className="text-[13.5px] font-semibold text-[#F54090] mb-2">All-in-One Turnkey</div>
                   <h3 className="text-[23px] sm:text-[26px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
                     프로젝트 턴키 의뢰
                   </h3>
-                  <p className="mt-2.5 text-[15px] text-[#475569] leading-[1.68]">
+                  <p className="mt-2.5 text-[16.5px] text-[#475569] leading-[1.68]">
                     AI 기획부터 디자인, 웹·어드민 개발, 유튜브·AI 연동, QA 오픈까지 한 팀이 책임지고 완수합니다.
                   </p>
                 </div>
@@ -327,7 +327,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                   <button
                     type="button"
                     onClick={() => onJumpToConsult('프로젝트 턴키 의뢰')}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[14px] font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[15.5px] font-bold transition-colors cursor-pointer"
                   >
                     <span>턴키 문의하기</span>
                     <ArrowRight className="w-4 h-4" />
@@ -335,7 +335,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                   <button
                     type="button"
                     onClick={() => setSelectedSolution(TURNKEY_DETAIL)}
-                    className="px-5 py-3 rounded-full border border-[#E2E8F0] hover:border-[#0F172A] text-[#334155] text-[14px] font-semibold transition-colors cursor-pointer"
+                    className="px-5 py-3 rounded-full border border-[#E2E8F0] hover:border-[#0F172A] text-[#334155] text-[15.5px] font-semibold transition-colors cursor-pointer"
                   >
                     상세 보기
                   </button>
@@ -343,7 +343,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
               </div>
 
               {/* Clean Hairline 5-Step Flow */}
-              <div className="mt-7 pt-5 border-t border-[#EAECEF] flex flex-wrap items-center justify-between gap-4 text-[13.5px] font-semibold text-[#334155]">
+              <div className="mt-7 pt-5 border-t border-[#EAECEF] flex flex-wrap items-center justify-between gap-4 text-[15px] font-semibold text-[#334155]">
                 {TURNKEY_STEPS.map((label, idx) => (
                   <div key={label} className="flex items-center gap-4">
                     <span>{label}</span>
@@ -364,7 +364,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                 className="group bg-white rounded-[24px] p-7 sm:p-9 border border-[#E2E8F0] hover:border-[#0F172A]/25 transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="text-[12.5px] font-semibold text-[#64748B] mb-3">
+                  <div className="text-[13.5px] font-semibold text-[#64748B] mb-3">
                     <span className="font-display text-[#F54090] font-bold mr-1.5">{item.num}</span>
                     · {item.label}
                   </div>
@@ -373,14 +373,14 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                     {item.title}
                   </h3>
 
-                  <p className="mt-2.5 text-[15px] text-[#475569] leading-[1.68]">{item.summary}</p>
+                  <p className="mt-2.5 text-[16.5px] text-[#475569] leading-[1.68]">{item.summary}</p>
                 </div>
 
                 <div className="mt-7 pt-5 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => onJumpToConsult(item.consultKey)}
-                    className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0F172A] hover:text-[#F54090] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[15.5px] font-bold text-[#0F172A] hover:text-[#F54090] transition-colors cursor-pointer"
                   >
                     <span>문의하기</span>
                     <ArrowRight className="w-4 h-4" />
@@ -388,7 +388,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                   <button
                     type="button"
                     onClick={() => setSelectedSolution(item)}
-                    className="text-[13px] font-semibold text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
+                    className="text-[14.5px] font-semibold text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
                   >
                     상세 범위
                   </button>
@@ -407,24 +407,24 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
               <div className="font-display tabular-nums text-[44px] sm:text-[52px] font-black tracking-[-0.04em] text-[#0F172A] leading-none">
                 2016<span className="text-[#F54090]">~</span>
               </div>
-              <div className="mt-3 text-[15.5px] font-bold text-[#0F172A]">10년 플랫폼 · AI 실무 업력</div>
-              <p className="mt-1 text-[13.5px] text-[#64748B]">기획 · 제작 · 개발 · QA 원스톱 수행</p>
+              <div className="mt-3 text-[17px] font-bold text-[#0F172A]">10년 플랫폼 · AI 실무 업력</div>
+              <p className="mt-1 text-[15px] text-[#64748B]">기획 · 제작 · 개발 · QA 원스톱 수행</p>
             </div>
 
             <div className="py-6 md:py-2 md:px-10">
               <div className="font-display tabular-nums text-[44px] sm:text-[52px] font-black tracking-[-0.04em] text-[#0F172A] leading-none">
                 7<span className="text-[26px] font-bold ml-1 text-[#F54090]">년 연속</span>
               </div>
-              <div className="mt-3 text-[15.5px] font-bold text-[#0F172A]">EBS 장기 협력 수행</div>
-              <p className="mt-1 text-[13.5px] text-[#64748B]">플랫폼 운영 대행 및 수학 콘텐츠 개발 (2019~2025)</p>
+              <div className="mt-3 text-[17px] font-bold text-[#0F172A]">EBS 장기 협력 수행</div>
+              <p className="mt-1 text-[15px] text-[#64748B]">플랫폼 운영 대행 및 수학 콘텐츠 개발 (2019~2025)</p>
             </div>
 
             <div className="py-6 md:py-2 md:pl-10">
               <div className="font-display tabular-nums text-[44px] sm:text-[52px] font-black tracking-[-0.04em] text-[#0F172A] leading-none">
                 3<span className="text-[26px] font-bold ml-1 text-[#F54090]">년 연속</span>
               </div>
-              <div className="mt-3 text-[15.5px] font-bold text-[#0F172A]">미래엔 웹 유지관리 · AI QA</div>
-              <p className="mt-1 text-[13.5px] text-[#64748B]">브랜드 웹 운영 및 AI 디지털교과서 기능 검수 (2023~2025)</p>
+              <div className="mt-3 text-[17px] font-bold text-[#0F172A]">미래엔 웹 유지관리 · AI QA</div>
+              <p className="mt-1 text-[15px] text-[#64748B]">브랜드 웹 운영 및 AI 디지털교과서 기능 검수 (2023~2025)</p>
             </div>
           </div>
         </div>
@@ -435,7 +435,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Portfolio</div>
+              <div className="text-[14.5px] font-semibold text-[#F54090] mb-2.5">Portfolio</div>
               <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.24] text-[#0F172A]">
                 주요 수행 실적
               </h2>
@@ -451,7 +451,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(cat)}
-                    className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-colors cursor-pointer ${
+                    className={`px-4 py-2 rounded-full text-[14.5px] font-semibold transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[#0F172A] text-white'
                         : 'bg-white text-[#475569] hover:text-[#0F172A] border border-[#E2E8F0]'
@@ -480,7 +480,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
       <section id="reviews" className="bg-white py-20 sm:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="mb-10">
-            <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Client Voice</div>
+            <div className="text-[14.5px] font-semibold text-[#F54090] mb-2.5">Client Voice</div>
             <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.035em] leading-[1.25] text-[#0F172A]">
               오래 함께한 파트너의 평가
             </h2>
@@ -492,7 +492,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                 key={review.role}
                 className="bg-[#F8FAFC] rounded-[24px] p-7 sm:p-9 border border-[#E2E8F0]/80 flex flex-col justify-between"
               >
-                <p className="text-[15.5px] sm:text-[16.5px] leading-[1.78] text-[#334155]">
+                <p className="text-[17px] sm:text-[18px] leading-[1.78] text-[#334155]">
                   “{review.quotePrefix}
                   <mark className="bg-[#FDECF4] text-[#0F172A] font-bold px-1 py-0.5 rounded-sm">
                     {review.quoteHighlight}
@@ -500,8 +500,8 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                   {review.quoteSuffix}”
                 </p>
                 <div className="mt-6 pt-5 border-t border-[#E2E8F0]">
-                  <div className="text-[14px] font-bold text-[#0F172A]">{review.role}</div>
-                  <div className="text-[12.5px] text-[#64748B] mt-0.5">{review.project}</div>
+                  <div className="text-[15.5px] font-bold text-[#0F172A]">{review.role}</div>
+                  <div className="text-[13.5px] text-[#64748B] mt-0.5">{review.project}</div>
                 </div>
               </div>
             ))}
@@ -521,7 +521,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="text-[12.5px] font-semibold text-[#F54090]">{selectedSolution.label}</div>
+                <div className="text-[13.5px] font-semibold text-[#F54090]">{selectedSolution.label}</div>
                 <h3 className="mt-1 text-[23px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
                   {selectedSolution.title}
                 </h3>
@@ -536,11 +536,11 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
               </button>
             </div>
 
-            <p className="mt-4 text-[15px] text-[#475569] leading-[1.72]">{selectedSolution.description}</p>
+            <p className="mt-4 text-[16.5px] text-[#475569] leading-[1.72]">{selectedSolution.description}</p>
 
             <div className="mt-6 pt-5 border-t border-[#F1F5F9]">
-              <div className="text-[13px] font-bold text-[#0F172A] mb-3">주요 제공 범위</div>
-              <ul className="space-y-2.5 text-[14px] text-[#334155]">
+              <div className="text-[14.5px] font-bold text-[#0F172A] mb-3">주요 제공 범위</div>
+              <ul className="space-y-2.5 text-[15.5px] text-[#334155]">
                 {selectedSolution.deliverables.map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-[#F54090] shrink-0 mt-0.5" />
@@ -550,7 +550,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
               </ul>
             </div>
 
-            <div className="mt-6 rounded-xl bg-[#F8FAFC] p-4 text-[13px] text-[#475569]">
+            <div className="mt-6 rounded-xl bg-[#F8FAFC] p-4 text-[14.5px] text-[#475569]">
               <strong className="text-[#0F172A]">적용 기술 · </strong>
               {selectedSolution.stack}
             </div>
@@ -559,7 +559,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
               <button
                 type="button"
                 onClick={() => setSelectedSolution(null)}
-                className="px-5 py-2.5 rounded-full border border-[#E2E8F0] text-[#475569] text-[13.5px] font-semibold cursor-pointer"
+                className="px-5 py-2.5 rounded-full border border-[#E2E8F0] text-[#475569] text-[15px] font-semibold cursor-pointer"
               >
                 닫기
               </button>
@@ -570,7 +570,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                   setSelectedSolution(null);
                   onJumpToConsult(key);
                 }}
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[13.5px] font-bold cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[15px] font-bold cursor-pointer"
               >
                 <span>프로젝트 문의하기</span>
                 <ArrowRight className="w-4 h-4" />
@@ -612,30 +612,30 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                   <img
                     src={selectedProject.partnerLogo}
                     alt={`${selectedProject.partner} 공식 로고`}
-                    className={`${selectedProject.logoHeight} w-auto max-w-[116px] object-contain object-left`}
+                    className={`${selectedProject.logoHeight} w-auto max-w-[168px] object-contain object-left`}
                   />
                   {selectedProject.showWordmark && (
-                    <span className="font-display text-[15px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                    <span className="font-display text-[16.5px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
                       {selectedProject.partner}
                     </span>
                   )}
                 </div>
-                <span className="text-[12.5px] font-semibold text-[#F54090]">{selectedProject.period}</span>
+                <span className="text-[13.5px] font-semibold text-[#F54090]">{selectedProject.period}</span>
               </div>
 
               <h3 className="text-[21px] sm:text-[23px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
                 {selectedProject.title}
               </h3>
 
-              <p className="mt-3 text-[15px] text-[#334155] leading-[1.75]">{selectedProject.summary}</p>
+              <p className="mt-3 text-[16.5px] text-[#334155] leading-[1.75]">{selectedProject.summary}</p>
 
-              <div className="mt-5 rounded-xl bg-[#FDECF4] px-4 py-3 text-[13.5px] font-bold text-[#0F172A]">
+              <div className="mt-5 rounded-xl bg-[#FDECF4] px-4 py-3 text-[15px] font-bold text-[#0F172A]">
                 {selectedProject.metrics}
               </div>
 
               <div className="mt-6">
-                <div className="text-[13px] font-bold text-[#0F172A] mb-2.5">수행 범위</div>
-                <ul className="space-y-2 text-[14px] text-[#475569]">
+                <div className="text-[14.5px] font-bold text-[#0F172A] mb-2.5">수행 범위</div>
+                <ul className="space-y-2 text-[15.5px] text-[#475569]">
                   {selectedProject.scope.map((s) => (
                     <li key={s} className="flex items-start gap-2">
                       <Check className="w-4 h-4 text-[#F54090] shrink-0 mt-0.5" />
@@ -653,7 +653,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                     setSelectedProject(null);
                     onJumpToConsult(key);
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[13.5px] font-bold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[15px] font-bold cursor-pointer"
                 >
                   <span>유사 프로젝트 문의</span>
                   <ArrowRight className="w-4 h-4" />

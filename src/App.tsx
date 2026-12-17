@@ -149,7 +149,7 @@ export default function App() {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="font-display text-[12px] font-extrabold tracking-[0.18em] text-[#F54090] uppercase">
+                <div className="font-display text-[13px] font-extrabold tracking-[0.18em] text-[#F54090] uppercase">
                   CAREERS
                 </div>
                 <h2 className="mt-1.5 text-[24px] sm:text-[26px] font-black tracking-[-0.03em] text-[#111827]">
@@ -168,7 +168,7 @@ export default function App() {
               </button>
             </div>
 
-            <p className="mt-3 text-[14.5px] text-[#4B5563] leading-[1.7]">
+            <p className="mt-3 text-[16px] text-[#4B5563] leading-[1.7]">
               불필요한 보고보다 본질적인 문제 해결과 프로덕트 완성도에 집중하는 시니어 중심의 유연한 온택트 협업 문화를 지향합니다.
             </p>
 
@@ -178,25 +178,25 @@ export default function App() {
                   key={role.title}
                   className="rounded-xl border border-[#E5E7EB] bg-[#F7F9FC] p-4 sm:p-5"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-bold">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] font-bold">
                     <span className="text-[#F54090]">{role.team}</span>
                     <span className="text-[#6B7280]">{role.type}</span>
                   </div>
-                  <div className="mt-1 text-[16px] font-black text-[#111827]">{role.title}</div>
-                  <p className="mt-1 text-[13.5px] text-[#4B5563]">{role.summary}</p>
+                  <div className="mt-1 text-[17px] font-black text-[#111827]">{role.title}</div>
+                  <p className="mt-1 text-[15px] text-[#4B5563]">{role.summary}</p>
                 </div>
               ))}
             </div>
 
             <div className="mt-6 rounded-xl bg-[#171F30] text-white p-5">
-              <div className="text-[13px] font-bold text-[#F9A8D4]">지원 및 파트너십 안내</div>
-              <p className="mt-1 text-[13.5px] text-white/80 leading-[1.6]">
+              <div className="text-[14.5px] font-bold text-[#F9A8D4]">지원 및 파트너십 안내</div>
+              <p className="mt-1 text-[15px] text-white/80 leading-[1.6]">
                 자유 양식의 이력서 또는 포트폴리오 링크를 아래 이메일로 보내주시면 검토 후 빠르게 회신드립니다.
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href="mailto:ceo@avro.co.kr?subject=[AVRO%20채용지원]%20포지션%20지원"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F54090] hover:bg-[#ED237C] text-white text-[13px] font-bold"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F54090] hover:bg-[#ED237C] text-white text-[14.5px] font-bold"
                 >
                   <Mail className="w-4 h-4" />
                   <span>ceo@avro.co.kr 로 지원하기</span>
@@ -204,7 +204,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCopyCareersEmail}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[13px] font-bold cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[14.5px] font-bold cursor-pointer"
                 >
                   {copiedEmail ? (
                     <>
@@ -225,7 +225,7 @@ export default function App() {
                   setIsCareersOpen(false);
                   handleJumpToConsult('프로젝트 턴키 의뢰');
                 }}
-                className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#4B5563] hover:text-[#111827] cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[14.5px] font-bold text-[#4B5563] hover:text-[#111827] cursor-pointer"
               >
                 <span>외부 파트너 · 프로젝트 협업 문의</span>
                 <ArrowRight className="w-3.5 h-3.5" />

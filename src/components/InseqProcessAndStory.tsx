@@ -98,7 +98,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Process</div>
+              <div className="text-[14.5px] font-semibold text-[#F54090] mb-2.5">Process</div>
               <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.25] text-[#0F172A]">
                 심플한 5단계 진행 절차
               </h2>
@@ -106,7 +106,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
             <button
               type="button"
               onClick={() => onJumpToConsult('프로젝트 턴키 의뢰')}
-              className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0F172A] hover:text-[#F54090] transition-colors cursor-pointer self-start md:self-auto"
+              className="inline-flex items-center gap-1.5 text-[15.5px] font-bold text-[#0F172A] hover:text-[#F54090] transition-colors cursor-pointer self-start md:self-auto"
             >
               <span>무료 상담 시작하기</span>
               <ArrowRight className="w-4 h-4" />
@@ -122,10 +122,10 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
                 <div className="font-display text-[28px] font-light text-[#0F172A]/25 tabular-nums leading-none">
                   {item.num}
                 </div>
-                <h3 className="mt-4 text-[17px] font-bold tracking-[-0.02em] text-[#0F172A]">
+                <h3 className="mt-4 text-[18px] font-bold tracking-[-0.02em] text-[#0F172A]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-[14px] text-[#64748B] leading-[1.65]">{item.desc}</p>
+                <p className="mt-2 text-[15.5px] text-[#64748B] leading-[1.65]">{item.desc}</p>
               </li>
             ))}
           </ol>
@@ -136,7 +136,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
       <section id="story" className="bg-white py-20 sm:py-24 scroll-mt-[72px]">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="mb-12">
-            <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Insights</div>
+            <div className="text-[14.5px] font-semibold text-[#F54090] mb-2.5">Insights</div>
             <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.25] text-[#0F172A]">
               실무 인사이트
             </h2>
@@ -160,12 +160,12 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
                 </div>
                 <div className="pt-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="text-[12.5px] font-semibold text-[#64748B]">
+                    <div className="text-[13.5px] font-semibold text-[#64748B]">
                       <span className="text-[#F54090]">{story.category}</span>
                       <span className="mx-1.5">·</span>
                       <span className="font-display">{story.date}</span>
                     </div>
-                    <h3 className="mt-2 text-[17.5px] font-bold tracking-[-0.025em] leading-[1.48] text-[#0F172A] group-hover:text-[#F54090] transition-colors">
+                    <h3 className="mt-2 text-[19px] font-bold tracking-[-0.025em] leading-[1.48] text-[#0F172A] group-hover:text-[#F54090] transition-colors">
                       {story.title}
                     </h3>
                   </div>
@@ -186,7 +186,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
             className="bg-white rounded-[24px] max-w-[640px] w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-[200px] sm:h-[230px] shrink-0 bg-[#0F172A]">
+            <div className="relative h-[230px] sm:h-[275px] shrink-0 bg-[#0F172A]">
               <img
                 src={activeStory.image}
                 alt={activeStory.title}
@@ -203,7 +203,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
                 <X className="w-5 h-5" />
               </button>
               <div className="absolute bottom-5 left-6 right-6 text-white">
-                <div className="text-[12px] font-semibold text-[#F9A8D4]">
+                <div className="text-[13px] font-semibold text-[#F9A8D4]">
                   {activeStory.category} · {activeStory.date}
                 </div>
                 <h3 className="mt-1 text-[20px] sm:text-[22px] font-extrabold leading-[1.35]">
@@ -212,13 +212,13 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 overflow-y-auto space-y-4 text-[15px] text-[#334155] leading-[1.85]">
+            <div className="p-6 sm:p-8 overflow-y-auto space-y-4 text-[16.5px] text-[#334155] leading-[1.85]">
               {activeStory.body.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
 
               <div className="pt-6 mt-6 border-t border-[#F1F5F9] flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[13px] font-semibold text-[#64748B]">
+                <span className="text-[14.5px] font-semibold text-[#64748B]">
                   관련 프로젝트 도입을 고민 중이신가요?
                 </span>
                 <button
@@ -228,7 +228,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
                     setActiveStory(null);
                     onJumpToConsult(key);
                   }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[13.5px] font-bold cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[15px] font-bold cursor-pointer"
                 >
                   <span>관련 서비스 문의</span>
                   <ArrowRight className="w-4 h-4" />
