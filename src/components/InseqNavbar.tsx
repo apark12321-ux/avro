@@ -76,7 +76,7 @@ export default function InseqNavbar({ onJumpToConsult }: InseqNavbarProps) {
         {/* Zone 2: Minimal Single-Line Navigation */}
         <nav
           aria-label="주요 메뉴"
-          className="hidden lg:flex items-center gap-9 text-[14.5px] font-semibold text-[#374151]"
+          className="hidden lg:flex items-center gap-9 text-[16px] font-semibold text-[#374151]"
         >
           <button
             type="button"
@@ -137,7 +137,7 @@ export default function InseqNavbar({ onJumpToConsult }: InseqNavbarProps) {
               setMegaOpen(false);
               onJumpToConsult('프로젝트 턴키 의뢰');
             }}
-            className="px-5 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[13px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-5 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[14.5px] font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             프로젝트 문의
           </button>
@@ -167,13 +167,13 @@ export default function InseqNavbar({ onJumpToConsult }: InseqNavbarProps) {
                 }}
                 className="text-left group rounded-xl p-4 hover:bg-[#F8FAFC] transition-colors cursor-pointer"
               >
-                <div className="font-display text-[11.5px] font-bold text-[#F54090] tabular-nums">
+                <div className="font-display text-[12.5px] font-bold text-[#F54090] tabular-nums">
                   {item.num}
                 </div>
-                <div className="mt-1 text-[14.5px] font-bold text-[#0F172A] group-hover:text-[#F54090] transition-colors">
+                <div className="mt-1 text-[16px] font-bold text-[#0F172A] group-hover:text-[#F54090] transition-colors">
                   {item.title}
                 </div>
-                <div className="text-[12.5px] text-[#64748B] mt-1 leading-[1.5]">{item.desc}</div>
+                <div className="text-[13.5px] text-[#64748B] mt-1 leading-[1.5]">{item.desc}</div>
               </button>
             ))}
           </div>
@@ -194,7 +194,7 @@ export default function InseqNavbar({ onJumpToConsult }: InseqNavbarProps) {
               key={item.label}
               type="button"
               onClick={() => handleScrollTo(item.target)}
-              className="w-full text-left px-3 py-3 rounded-lg text-[15px] font-bold text-[#111827] hover:bg-[#F8FAFC] hover:text-[#F54090] transition-colors cursor-pointer"
+              className="w-full text-left px-3 py-3 rounded-lg text-[16.5px] font-bold text-[#111827] hover:bg-[#F8FAFC] hover:text-[#F54090] transition-colors cursor-pointer"
             >
               {item.label}
             </button>
@@ -206,7 +206,7 @@ export default function InseqNavbar({ onJumpToConsult }: InseqNavbarProps) {
                 setMobileOpen(false);
                 onJumpToConsult('프로젝트 턴키 의뢰');
               }}
-              className="w-full py-3 rounded-lg bg-[#F54090] hover:bg-[#ED237C] text-white text-[14px] font-bold cursor-pointer"
+              className="w-full py-3 rounded-lg bg-[#F54090] hover:bg-[#ED237C] text-white text-[15.5px] font-bold cursor-pointer"
             >
               무료 프로젝트 문의
             </button>

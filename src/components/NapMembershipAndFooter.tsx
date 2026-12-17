@@ -337,7 +337,7 @@ export default function NapMembershipAndFooter({
               </div>
               <p>주식회사 에이브로 (AVRO Inc.) · 대표이사: 박예준</p>
               <p>
-                사업자등록번호: <span className="tabular-nums">205-87-00590</span> · 인천광역시 서구 청라에메랄드로 99
+                사업자등록번호: <span className="tabular-nums">205-87-00590</span>
               </p>
               <p>
                 문의:{' '}
