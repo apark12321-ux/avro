@@ -22,7 +22,7 @@ const DEFAULT_SEO = {
     'AVRO, 에이브로, 주식회사 에이브로, AI 기획, AI 개발, AI 에이전트, RAG, 웹사이트 제작, 어드민 개발, CMS, AI 유튜브 온보딩, 플랫폼 QA, 이러닝 플랫폼',
   ogType: 'website',
   ogUrl: 'https://www.avro.co.kr/',
-  ogImage: 'https://www.avro.co.kr/videos/avro-hero-poster.jpg',
+  ogImage: 'https://www.avro.co.kr/portfolio/ebs-official.jpg',
   robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 };
 
@@ -40,7 +40,7 @@ export const DEFAULT_STRUCTURED_DATA = {
       foundingDate: '2016-07-15',
       url: 'https://www.avro.co.kr/',
       logo: 'https://www.avro.co.kr/favicon.svg',
-      image: 'https://www.avro.co.kr/videos/avro-hero-poster.jpg',
+      image: 'https://www.avro.co.kr/portfolio/ebs-official.jpg',
       email: 'ceo@avro.co.kr',
       description:
         '2016년 설립. AI 전문 기획·제작·개발부터 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA까지 바로 쓰는 결과를 만드는 주식회사 에이브로입니다.',
