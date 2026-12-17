@@ -130,7 +130,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: '플랫폼·운영',
     partner: 'EBS',
     partnerLogo: '/logos/ebs.png',
-    logoHeight: 'h-[29px]',
+    logoHeight: 'h-[50px]',
     period: '2019 ~ 2025 · 7년 연속',
     title: 'EBS 플랫폼 운영 대행 및 수학 콘텐츠 개발',
     summary:
@@ -170,7 +170,7 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     category: 'AI·에듀테크',
     partner: '웅진씽크빅',
     partnerLogo: '/logos/woongjin.svg',
-    logoHeight: 'h-[35px]',
+    logoHeight: 'h-[42px]',
     period: '평가 콘텐츠 파트너',
     title: '웅진씽크빅 수학 시험지 · 평가 문항 및 해설 제작',
     summary:
@@ -250,7 +250,7 @@ const PortfolioCard: FC<PortfolioCardProps> = ({ project, onSelect }) => {
       <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
         <div>
           <div className="flex items-center justify-between gap-3">
-            <div className="h-[26px] flex items-center gap-1.5">
+            <div className="h-[52px] flex items-center gap-1.5">
               <img
                 src={project.partnerLogo}
                 alt={`${project.partner} 공식 로고`}
@@ -608,7 +608,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
 
             <div className="p-6 sm:p-8 overflow-y-auto">
               <div className="flex items-center justify-between gap-3 mb-3">
-                <div className="h-[26px] flex items-center gap-1.5">
+                <div className="h-[52px] flex items-center gap-1.5">
                   <img
                     src={selectedProject.partnerLogo}
                     alt={`${selectedProject.partner} 공식 로고`}
