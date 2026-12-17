@@ -35,8 +35,8 @@ export default function CampaignArchivePage({ onBackHome }: CampaignArchivePageP
       <SEO
         title="avro 캠페인 아카이브 (/campaign) — AI 수익화 마스터 클래스"
         description="기존 AVRO 캠페인 버전 랜딩 페이지 보관 주소입니다."
-        ogUrl="https://avro.co.kr/campaign"
-        canonicalUrl="https://avro.co.kr/campaign"
+        ogUrl="https://www.avro.co.kr/campaign"
+        canonicalUrl="https://www.avro.co.kr/campaign"
         robots="noindex, follow"
       />
 

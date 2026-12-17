@@ -1,4 +1,4 @@
-# AVRO (주식회사 에이브로) — https://avro.co.kr
+# AVRO (주식회사 에이브로) — https://www.avro.co.kr
 # Search engines and AI answer engines are welcome to crawl public pages.
 
 User-agent: *
@@ -39,4 +39,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://avro.co.kr/sitemap.xml
+Sitemap: https://www.avro.co.kr/sitemap.xml
