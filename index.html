@@ -3,13 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    
+    <meta name="theme-color" content="#111827" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href="https://avro.co.kr/" />
+
     <!-- Primary SEO Meta Tags -->
     <title>AVRO — AI 전문 기획 · 제작 · 개발 회사</title>
     <meta name="title" content="AVRO — AI 전문 기획 · 제작 · 개발 회사" />
     <meta name="description" content="AI 기획·에이전트 개발부터 웹사이트·관리자 어드민(CMS) 구축, AI 유튜브 온보딩, 플랫폼 QA까지 바로 쓰는 결과를 만드는 주식회사 에이브로(AVRO)." />
-    <meta name="keywords" content="AVRO, 에이브로, 주식회사 에이브로, AI 기획, AI 개발, AI 에이전트, 웹사이트 제작, 어드민 개발, CMS, AI 유튜브 온보딩, 플랫폼 QA" />
-    <meta name="author" content="AVRO" />
+    <meta name="keywords" content="AVRO, 에이브로, 주식회사 에이브로, AI 기획, AI 개발, AI 에이전트, RAG, 웹사이트 제작, 어드민 개발, CMS, AI 유튜브 온보딩, 플랫폼 QA, 이러닝 플랫폼" />
+    <meta name="author" content="주식회사 에이브로 (AVRO)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 
     <!-- GEO / Local Search Optimization -->
@@ -21,14 +24,20 @@
     <!-- OpenGraph / Social Share Cards -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AVRO" />
+    <meta property="og:url" content="https://avro.co.kr/" />
     <meta property="og:title" content="AVRO — AI 전문 기획 · 제작 · 개발 회사" />
     <meta property="og:description" content="AI 기획·에이전트 개발, 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA까지 원스톱으로 구현합니다." />
+    <meta property="og:image" content="https://avro.co.kr/videos/avro-hero-poster.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="AVRO — AI 전문 기획 · 제작 · 개발 회사" />
     <meta property="og:locale" content="ko_KR" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AVRO — AI 전문 기획 · 제작 · 개발 회사" />
     <meta name="twitter:description" content="AI 기획·에이전트 개발, 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA까지 원스톱으로 구현합니다." />
+    <meta name="twitter:image" content="https://avro.co.kr/videos/avro-hero-poster.jpg" />
 
     <!-- Schema.org Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -36,14 +45,25 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "ProfessionalService",
+          "@type": ["Organization", "ProfessionalService"],
           "@id": "https://avro.co.kr/#organization",
           "name": "AVRO",
           "alternateName": "주식회사 에이브로",
+          "legalName": "주식회사 에이브로",
+          "disambiguatingDescription": "한국의 AI 전문 기획·제작·개발 기업. Apache Avro 데이터 직렬화 프레임워크와는 무관하다.",
           "foundingDate": "2016-07-15",
           "description": "2016년 설립. AI 전문 기획·제작·개발부터 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA까지 바로 쓰는 결과를 만드는 주식회사 에이브로입니다.",
-          "url": "https://avro.co.kr",
+          "url": "https://avro.co.kr/",
+          "logo": "https://avro.co.kr/favicon.svg",
+          "image": "https://avro.co.kr/videos/avro-hero-poster.jpg",
           "email": "ceo@avro.co.kr",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "ceo@avro.co.kr",
+            "contactType": "sales",
+            "areaServed": "KR",
+            "availableLanguage": ["ko"]
+          },
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "청라에메랄드로 99",
@@ -58,12 +78,44 @@
           },
           "areaServed": "KR",
           "priceRange": "$$",
+          "knowsAbout": ["AI 기획", "AI 에이전트", "RAG", "웹사이트 제작", "어드민 개발", "CMS", "AI 유튜브 온보딩", "플랫폼 QA", "이러닝 플랫폼"],
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
             "opens": "09:00",
             "closes": "19:00"
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "AVRO 핵심 솔루션",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI 기획 · 에이전트 개발", "description": "AI 서비스 기획, 문서·PDF·수식 변환 파이프라인, RAG 사내 검색·상담 자동화 에이전트 개발" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "웹사이트 · 어드민 개발", "description": "기업·브랜드·학원 반응형 웹사이트와 맞춤형 관리자 어드민(CMS) 구축, SEO 세팅과 고객 명의 이관" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI 유튜브 온보딩", "description": "채널 개설·브랜딩 세팅, AI 대본·썸네일·자막 워크플로우, 1:1 온보딩 코칭" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "플랫폼 QA · 기술 최적화", "description": "AI 디지털교과서·웹 정밀 QA, 색인·구조화 데이터 세팅, Core Web Vitals 최적화와 장기 유지관리" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "프로젝트 턴키 의뢰", "description": "AI 기획부터 UX/UI, 웹·어드민 개발, AI·유튜브 연동, 정밀 QA 오픈과 운영 이관까지 전담팀 수행" } }
+            ]
           }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://avro.co.kr/#website",
+          "url": "https://avro.co.kr/",
+          "name": "AVRO",
+          "alternateName": "주식회사 에이브로",
+          "inLanguage": "ko-KR",
+          "publisher": { "@id": "https://avro.co.kr/#organization" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://avro.co.kr/#webpage",
+          "url": "https://avro.co.kr/",
+          "name": "AVRO — AI 전문 기획 · 제작 · 개발 회사",
+          "description": "AI 기획·에이전트 개발부터 웹사이트·관리자 어드민(CMS) 구축, AI 유튜브 온보딩, 플랫폼 QA까지 바로 쓰는 결과를 만드는 주식회사 에이브로(AVRO).",
+          "inLanguage": "ko-KR",
+          "isPartOf": { "@id": "https://avro.co.kr/#website" },
+          "about": { "@id": "https://avro.co.kr/#organization" },
+          "primaryImageOfPage": "https://avro.co.kr/videos/avro-hero-poster.jpg"
         }
       ]
     }
@@ -71,6 +123,23 @@
   </head>
   <body class="bg-white text-[#111827] overflow-x-hidden antialiased selection:bg-[#F54090] selection:text-white">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>AI 전문 기획부터 제작 · 개발까지, 바로 쓰는 결과를 만듭니다.</h1>
+        <p>주식회사 에이브로(AVRO)는 2016년 설립된 AI 전문 기획·제작·개발 회사입니다. 10년의 플랫폼 운영·QA 실무 경험을 바탕으로 AI 에이전트 개발, 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA를 원스톱으로 제공합니다.</p>
+        <h2>핵심 서비스</h2>
+        <ul>
+          <li>AI 기획 · 에이전트 개발 — 문서·PDF·수식 변환, RAG 사내 검색·상담 자동화</li>
+          <li>웹사이트 · 어드민 개발 — 반응형 웹사이트, 맞춤형 CMS, SEO 세팅과 고객 명의 이관</li>
+          <li>AI 유튜브 온보딩 — 채널 세팅, AI 대본·썸네일·자막 워크플로우, 1:1 코칭</li>
+          <li>플랫폼 QA · 기술 최적화 — AI 디지털교과서·웹 정밀 QA, 검색 색인·구조화 데이터 세팅</li>
+          <li>프로젝트 턴키 의뢰 — 기획부터 UX/UI, 개발, QA 오픈까지 전담팀 수행</li>
+        </ul>
+        <h2>주요 수행 실적</h2>
+        <p>EBS 이러닝 플랫폼 운영 대행 7년 연속, 미래엔 브랜드 웹 유지관리·AI 디지털교과서 QA 3년 연속, 웅진씽크빅 수학 평가 문항 제작, MathHWP 수식 AI 조판 플랫폼.</p>
+        <p>프로젝트 문의: <a href="mailto:ceo@avro.co.kr">ceo@avro.co.kr</a> · 인천광역시 서구 청라에메랄드로 99</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -8,19 +8,21 @@ export interface SEOProps {
   ogDescription?: string;
   ogType?: string;
   ogUrl?: string;
+  ogImage?: string;
   canonicalUrl?: string;
   robots?: string;
   structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const DEFAULT_SEO = {
-  title: 'AVRO — AI 수익화 왕초보 마스터 클래스 & 1:1 온보딩 컨설팅',
+  title: 'AVRO — AI 전문 기획 · 제작 · 개발 회사',
   description:
-    '온라인 셀러, 얼굴 없는 유튜브·쇼츠, 블로그 애드센스까지. 왕초보도 첫 수익 구조를 완성하는 AI 기초 마스터 클래스와 1:1 밀착 온보딩 컨설팅을 제공합니다.',
+    'AI 기획·에이전트 개발부터 웹사이트·관리자 어드민(CMS) 구축, AI 유튜브 온보딩, 플랫폼 QA까지 바로 쓰는 결과를 만드는 주식회사 에이브로(AVRO).',
   keywords:
-    'AI 수익화, AI 부업, 온라인 셀러 AI, 스마트스토어 상세페이지 AI, AI 유튜브 쇼츠, 블로그 애드센스 AI, 왕초보 AI 클래스, 1:1 온보딩 컨설팅, AVRO, 에이브로',
+    'AVRO, 에이브로, 주식회사 에이브로, AI 기획, AI 개발, AI 에이전트, RAG, 웹사이트 제작, 어드민 개발, CMS, AI 유튜브 온보딩, 플랫폼 QA, 이러닝 플랫폼',
   ogType: 'website',
-  ogUrl: 'https://avro.co.kr',
+  ogUrl: 'https://avro.co.kr/',
+  ogImage: 'https://avro.co.kr/videos/avro-hero-poster.jpg',
   robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
 };
 
@@ -28,14 +30,20 @@ export const DEFAULT_STRUCTURED_DATA = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
+      '@type': ['Organization', 'ProfessionalService'],
       '@id': 'https://avro.co.kr/#organization',
       name: 'AVRO',
       alternateName: '주식회사 에이브로',
-      url: 'https://avro.co.kr',
+      legalName: '주식회사 에이브로',
+      disambiguatingDescription:
+        '한국의 AI 전문 기획·제작·개발 기업. Apache Avro 데이터 직렬화 프레임워크와는 무관하다.',
+      foundingDate: '2016-07-15',
+      url: 'https://avro.co.kr/',
+      logo: 'https://avro.co.kr/favicon.svg',
+      image: 'https://avro.co.kr/videos/avro-hero-poster.jpg',
       email: 'ceo@avro.co.kr',
       description:
-        '온라인 셀러, 유튜버, 블로그 애드센스 등 왕초보를 위한 AI 수익 창출 기초 마스터 클래스 및 1:1 온보딩 컨설팅 교육 플랫폼',
+        '2016년 설립. AI 전문 기획·제작·개발부터 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA까지 바로 쓰는 결과를 만드는 주식회사 에이브로입니다.',
       address: {
         '@type': 'PostalAddress',
         streetAddress: '청라에메랄드로 99',
@@ -43,16 +51,9 @@ export const DEFAULT_STRUCTURED_DATA = {
         addressRegion: '인천광역시',
         addressCountry: 'KR',
       },
-    },
-    {
-      '@type': 'ProfessionalService',
-      '@id': 'https://avro.co.kr/#service',
-      name: 'AVRO AI 수익화 마스터 클래스 & 1:1 온보딩 컨설팅',
-      description:
-        '온라인 셀러(스마트스토어·쿠팡), 얼굴 없는 AI 유튜브·쇼츠, 구글 애드센스 SEO 블로그, 전자책·디지털 상품 왕초보 기초 마스터 클래스 및 1:1 초기 세팅 온보딩.',
-      url: 'https://avro.co.kr',
-      email: 'ceo@avro.co.kr',
+      geo: { '@type': 'GeoCoordinates', latitude: 37.5342, longitude: 126.6534 },
       areaServed: 'KR',
+      knowsAbout: ['AI 기획', 'AI 에이전트', 'RAG', '웹사이트 제작', '어드민 개발', 'CMS', 'AI 유튜브 온보딩', '플랫폼 QA', '이러닝 플랫폼'],
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -61,36 +62,33 @@ export const DEFAULT_STRUCTURED_DATA = {
       },
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'AI 수익화 마스터 클래스 및 온보딩',
+        name: 'AVRO 핵심 솔루션',
         itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: '30초 AI 수익 트랙 진단 및 무료 온보딩 상담',
-              description: '보유 시간과 성향에 맞춘 최적 AI 수익화 트랙 및 4주 로드맵 무료 진단',
-            },
-            price: '0',
-            priceCurrency: 'KRW',
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: '온라인 셀러 · 유튜브 · 블로그 애드센스 왕초보 마스터 클래스',
-              description: '계정·스토어 개설부터 AI 실전 프롬프트, 첫 상품·영상·포스팅 발행까지 3단계 커리큘럼',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: '1:1 밀착 온보딩 컨설팅',
-              description: '화면 공유 기반 초기 도구 세팅, SEO·애드센스 승인 구조 점검, 4주 사후 피드백 지원',
-            },
-          },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI 기획 · 에이전트 개발', description: 'AI 서비스 기획, 문서·PDF·수식 변환 파이프라인, RAG 사내 검색·상담 자동화 에이전트 개발' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '웹사이트 · 어드민 개발', description: '기업·브랜드·학원 반응형 웹사이트와 맞춤형 관리자 어드민(CMS) 구축, SEO 세팅과 고객 명의 이관' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI 유튜브 온보딩', description: '채널 개설·브랜딩 세팅, AI 대본·썸네일·자막 워크플로우, 1:1 온보딩 코칭' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '플랫폼 QA · 기술 최적화', description: 'AI 디지털교과서·웹 정밀 QA, 색인·구조화 데이터 세팅, Core Web Vitals 최적화와 장기 유지관리' } },
+          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '프로젝트 턴키 의뢰', description: 'AI 기획부터 UX/UI, 웹·어드민 개발, AI·유튜브 연동, 정밀 QA 오픈과 운영 이관까지 전담팀 수행' } },
         ],
       },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://avro.co.kr/#website',
+      url: 'https://avro.co.kr/',
+      name: 'AVRO',
+      alternateName: '주식회사 에이브로',
+      inLanguage: 'ko-KR',
+      publisher: { '@id': 'https://avro.co.kr/#organization' },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://avro.co.kr/#webpage',
+      url: 'https://avro.co.kr/',
+      name: 'AVRO — AI 전문 기획 · 제작 · 개발 회사',
+      inLanguage: 'ko-KR',
+      isPartOf: { '@id': 'https://avro.co.kr/#website' },
+      about: { '@id': 'https://avro.co.kr/#organization' },
     },
   ],
 };
@@ -137,6 +135,7 @@ export const SEO: React.FC<SEOProps> = ({
   ogDescription,
   ogType = DEFAULT_SEO.ogType,
   ogUrl = DEFAULT_SEO.ogUrl,
+  ogImage = DEFAULT_SEO.ogImage,
   canonicalUrl = DEFAULT_SEO.ogUrl,
   robots = DEFAULT_SEO.robots,
   structuredData = DEFAULT_STRUCTURED_DATA,
@@ -153,9 +152,14 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('property', 'og:description', ogDescription || description);
     setMetaTag('property', 'og:type', ogType);
     setMetaTag('property', 'og:url', ogUrl);
+    setMetaTag('property', 'og:image', ogImage);
+    setMetaTag('property', 'og:site_name', 'AVRO');
+    setMetaTag('property', 'og:locale', 'ko_KR');
 
     setMetaTag('name', 'twitter:title', ogTitle || title);
     setMetaTag('name', 'twitter:description', ogDescription || description);
+    setMetaTag('name', 'twitter:card', 'summary_large_image');
+    setMetaTag('name', 'twitter:image', ogImage);
 
     if (canonicalUrl) {
       setCanonicalLink(canonicalUrl);
@@ -172,6 +176,7 @@ export const SEO: React.FC<SEOProps> = ({
     ogDescription,
     ogType,
     ogUrl,
+    ogImage,
     canonicalUrl,
     robots,
     structuredData,
