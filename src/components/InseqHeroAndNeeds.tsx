@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import mathhwpImg from '../assets/images/portfolio_mathhwp_1795482341060.jpg';
 import { ArrowRight, Play, Pause } from 'lucide-react';
 
 interface InseqHeroAndNeedsProps {
@@ -36,6 +37,33 @@ const TRUSTED_PARTNERS = [
   },
 ];
 
+const HERO_SLIDES = [
+  {
+    partner: 'EBS',
+    tag: '플랫폼 운영 · 콘텐츠',
+    title: '이러닝 플랫폼 운영 대행 및 수학 콘텐츠 개발',
+    image: '/portfolio/ebs-official.jpg',
+  },
+  {
+    partner: '미래엔',
+    tag: '웹 유지관리 · AI 디지털교과서 QA',
+    title: '브랜드 웹 유지관리와 AI 디지털교과서 정밀 QA',
+    image: '/portfolio/miraen-official.jpg',
+  },
+  {
+    partner: '웅진씽크빅',
+    tag: '평가 콘텐츠',
+    title: '수학 시험지 · 평가 문항 및 해설 제작',
+    image: '/portfolio/woongjin-official.jpg',
+  },
+  {
+    partner: 'MathHWP',
+    tag: '수식 AI 플랫폼',
+    title: 'PDF 수학 문항을 HWPX 수식 문서로 변환하는 AI 조판',
+    image: mathhwpImg,
+  },
+];
+
 const CORE_PILLARS = [
   {
     num: '01',
@@ -55,20 +83,18 @@ const CORE_PILLARS = [
 ];
 
 export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeedsProps) {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(
+    () => typeof window === 'undefined' || !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
 
-  const toggleVideoPlay = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      void video.play();
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
+  useEffect(() => {
+    if (!isPlaying) return;
+    const timer = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 3800);
+    return () => window.clearInterval(timer);
+  }, [isPlaying]);
 
   return (
     <>
@@ -113,31 +139,49 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
               </div>
             </div>
 
-            {/* Right: Clean Real-Motion Showreel Video */}
+            {/* Right: Real Portfolio Showcase */}
             <div className="lg:col-span-6">
-              <div className="relative w-full h-full min-h-[290px] sm:min-h-[385px] rounded-[24px] overflow-hidden bg-[#0F172A]">
-                <video
-                  ref={videoRef}
-                  src="/videos/avro-hero-reel.mp4?v=3"
-                  poster="/videos/avro-hero-poster.jpg"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="auto"
-                  onPlay={() => setIsPlaying(true)}
-                  onPause={() => setIsPlaying(false)}
-                  aria-label="기획 · 제작 · 개발 쇼릴 영상"
-                  className="w-full h-full object-cover"
-                />
+              <div className="relative w-full h-full min-h-[320px] sm:min-h-[420px] rounded-[24px] overflow-hidden bg-[#0F172A]">
+                {HERO_SLIDES.map((slide, idx) => (
+                  <img
+                    key={slide.partner}
+                    src={slide.image}
+                    alt={`${slide.partner} — ${slide.title}`}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-[1200ms] ease-out ${
+                      idx === activeSlide ? 'opacity-100 scale-105' : 'opacity-0 scale-100'
+                    }`}
+                  />
+                ))}
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"
+                  className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
+                <div className="absolute left-5 right-20 bottom-5 text-white">
+                  <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#F54090] text-[12.5px] font-bold">
+                    {HERO_SLIDES[activeSlide].tag}
+                  </div>
+                  <div className="mt-2.5 text-[19px] sm:text-[21px] font-extrabold leading-snug tracking-[-0.02em]">
+                    {HERO_SLIDES[activeSlide].partner} · {HERO_SLIDES[activeSlide].title}
+                  </div>
+                  <div className="mt-3.5 flex items-center gap-1.5">
+                    {HERO_SLIDES.map((slide, idx) => (
+                      <button
+                        key={slide.partner}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`${slide.partner} 실적 보기`}
+                        className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                          idx === activeSlide ? 'w-7 bg-white' : 'w-2.5 bg-white/40 hover:bg-white/70'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
                 <button
                   type="button"
-                  onClick={toggleVideoPlay}
-                  aria-label={isPlaying ? '영상 일시정지' : '영상 재생'}
+                  onClick={() => setIsPlaying((prev) => !prev)}
+                  aria-label={isPlaying ? '슬라이드 일시정지' : '슬라이드 재생'}
                   className="absolute bottom-5 right-5 w-10 h-10 rounded-full bg-black/45 hover:bg-[#F54090] text-white backdrop-blur-sm border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
@@ -153,7 +197,7 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
                 key={partner.name}
                 className={idx === 0 ? 'lg:pr-8' : idx === TRUSTED_PARTNERS.length - 1 ? 'lg:pl-8' : 'lg:px-8'}
               >
-                <div className="h-[32px] flex items-center gap-2">
+                <div className="h-[44px] flex items-center gap-2">
                   <img
                     src={partner.logo}
                     alt={`${partner.name} 공식 로고`}
