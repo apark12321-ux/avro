@@ -11,7 +11,7 @@ const TRUSTED_PARTNERS = [
     name: 'EBS',
     note: '7년 연속 협력',
     logo: '/logos/ebs.png',
-    logoHeight: 'h-[34px]',
+    logoHeight: 'h-[56px]',
     showWordmark: false,
   },
   {
@@ -25,7 +25,7 @@ const TRUSTED_PARTNERS = [
     name: '웅진씽크빅',
     note: '평가 콘텐츠 파트너',
     logo: '/logos/woongjin.svg',
-    logoHeight: 'h-[40px]',
+    logoHeight: 'h-[48px]',
     showWordmark: false,
   },
   {
@@ -197,7 +197,7 @@ export default function InseqHeroAndNeeds({ onJumpToConsult }: InseqHeroAndNeeds
                 key={partner.name}
                 className={idx === 0 ? 'lg:pr-8' : idx === TRUSTED_PARTNERS.length - 1 ? 'lg:pl-8' : 'lg:px-8'}
               >
-                <div className="h-[44px] flex items-center gap-2">
+                <div className="h-[60px] flex items-center gap-2">
                   <img
                     src={partner.logo}
                     alt={`${partner.name} 공식 로고`}
