@@ -1,9 +1,6 @@
-import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
+import { useState, type FC } from 'react';
+import { ArrowRight, Check, X } from 'lucide-react';
 import mathhwpImg from '../assets/images/portfolio_mathhwp_1795482341060.jpg';
-import nomadLoungeImg from '../assets/images/avro_pillar1_nomad_lounge_1797212559143.jpg';
-import darkTechImg from '../assets/images/avro_pillar3_dark_tech_1797212559430.jpg';
-import editorialStudioImg from '../assets/images/hero_editorial_studio_1795479631621.jpg';
 
 interface InseqServicesAndCasesProps {
   onJumpToConsult: (presetSolution?: string) => void;
@@ -21,90 +18,90 @@ interface SolutionDetail {
   consultKey: string;
 }
 
-const TURNKEY_STEPS = ['01 기획', '02 UX/UI', '03 웹 개발', '04 AI 연동', '05 QA · 오픈'];
+const TURNKEY_STEPS = ['01 AI 기획', '02 UX/UI 디자인', '03 웹·어드민 개발', '04 AI·유튜브 연동', '05 QA · 오픈'];
 
-const BENTO_SOLUTIONS: SolutionDetail[] = [
+const CORE_SERVICES: SolutionDetail[] = [
   {
-    id: 'ai-agent',
+    id: 'ai-planning-dev',
     num: '01',
-    label: 'AI 자동화',
-    title: 'AVRO AI 에이전트',
-    summary: '문서·PDF 수식 변환부터 사내 검색(RAG)과 고객상담 자동화까지 현업에 맞춘 AI 워크플로우를 구축합니다.',
+    label: 'AI Planning & Dev',
+    title: 'AI 기획 · 에이전트 개발',
+    summary: '업무 자동화, 사내 문서 검색(RAG), PDF·수식 변환 AI까지 현업에 바로 붙는 AI 서비스를 기획·개발합니다.',
     description:
-      'PDF·문항·사내 문서 정밀 변환 파이프라인부터 RAG 기반 사내 검색, 고객상담·예약 자동화까지 현업 워크플로우에 맞춘 AI 시스템을 구축합니다.',
+      '아이디어 검증과 AI 서비스 기획(IA/흐름 설계)부터 문서·수식 파싱 파이프라인, 사내 지식 검색(RAG), 고객응대 자동화 에이전트까지 실제 현업에서 동작하는 AI를 구축합니다.',
     deliverables: [
-      '문서·수식·PDF 데이터 정밀 파싱 및 변환 파이프라인 구축',
-      '사내 지식베이스 기반 RAG 검색 · 상담 에이전트 개발',
-      '기존 관리자(CMS)·슬랙·이메일 업무 흐름 API 연동',
+      '비즈니스 맞춤형 AI 워크플로우 · 서비스 기획 및 프로토타입 설계',
+      'PDF · 문서 · 수식 정밀 인식 및 자동 변환 파이프라인 개발',
+      '사내 문서 기반 RAG 검색 · 고객상담 · 반복 업무 자동화 연동',
     ],
-    stack: 'TypeScript · Python · Vision/LLM API · RAG · Webhook',
-    consultKey: 'AVRO AI 에이전트',
+    stack: 'TypeScript · Python · LLM / Vision API · RAG · Webhook',
+    consultKey: 'AI 기획 · 에이전트 개발',
   },
   {
-    id: 'web-platform',
+    id: 'web-admin',
     num: '02',
-    label: '웹 · 이러닝',
-    title: 'AVRO Web · 이러닝 플랫폼',
-    summary: '기업 공식 웹사이트, 이러닝·LMS 포털, 직관적인 맞춤형 CMS를 설계하고 장기적으로 안정 운영합니다.',
+    label: 'Web & Admin',
+    title: '웹사이트 · 어드민 개발',
+    summary: '기업·브랜드·학원 반응형 웹사이트와 비개발자도 쉽게 운영하는 맞춤형 관리자 어드민(CMS)을 구축합니다.',
     description:
-      '대규모 학습자 트래픽과 지속적인 콘텐츠 업데이트가 필요한 브랜드 웹사이트, 이러닝·LMS 포털, 직관적인 관리자 시스템을 설계하고 안정적으로 운영합니다.',
+      '브랜드 공식 홈페이지, 원페이지 랜딩, 교육·이러닝 포털부터 콘텐츠·회원·문의를 손쉽게 관리하는 전용 어드민(CMS)까지 깔끔하게 구축하고 도메인·소스코드를 100% 고객 명의로 이관합니다.',
     deliverables: [
-      'PC · 태블릿 · 모바일 반응형 브랜드 웹 및 온라인교육 포털 구축',
-      '비개발자도 쉽게 관리하는 맞춤형 CMS · 운영 어드민',
-      '장기 유지관리(SLA) · 정기 보안 및 기능 고도화 지원',
+      'PC · 태블릿 · 모바일 반응형 기업·브랜드·학원 웹사이트 구축',
+      '권한 관리 · 게시물 · 문의 · 통계를 다루는 맞춤형 어드민(CMS) 개발',
+      '네이버·구글 검색 최적화(SEO/메타/JSON-LD) 및 100% 고객 명의 이관',
     ],
     stack: 'React · Next.js · Node.js · PostgreSQL · Cloud Infra',
-    consultKey: 'AVRO Web · 이러닝 플랫폼',
+    consultKey: '웹사이트 · 어드민 개발',
+  },
+  {
+    id: 'ai-youtube',
+    num: '03',
+    label: 'AI YouTube Onboarding',
+    title: 'AI 유튜브 온보딩',
+    summary: '채널 기획·초기 세팅부터 AI 대본·썸네일·자막 워크플로우, 강사·기업·시니어 1:1 온보딩까지 지원합니다.',
+    description:
+      '유튜브를 처음 시작하는 기업·학원·강사·시니어 크리에이터가 시행착오 없이 바로 영상을 올릴 수 있도록 채널 개설·브랜딩 세팅과 AI 기반 제작 워크플로우를 원스톱으로 세팅해 드립니다.',
+    deliverables: [
+      '유튜브 채널 개설 · 채널아트 · 프로필 · 고정 설명란 초기 브랜딩 세팅',
+      'AI 활용 기획 · 대본 작성 · 썸네일 · 자막 · 화면녹화 워크플로우 구축',
+      '얼굴 무노출 강의 · 기업 홍보 채널 · 1:1 맞춤형 실전 온보딩 코칭',
+    ],
+    stack: 'YouTube Studio · AI Script/Thumbnail · OBS · Short-form Workflow',
+    consultKey: 'AI 유튜브 온보딩',
   },
   {
     id: 'platform-qa',
-    num: '03',
-    label: 'QA · 기술 최적화',
+    num: '04',
+    label: 'QA & Optimization',
     title: '플랫폼 QA · 기술 최적화',
-    summary: 'AI 디지털교과서·웹 시나리오 기능 검수(QA)와 검색엔진 친화적 기술 규격(JSON-LD·속도)을 완벽히 세팅합니다.',
+    summary: 'AI 디지털교과서·웹 시나리오 기능 검수(QA), 로딩 속도·검색 기술 세팅 및 장기 유지관리를 책임집니다.',
     description:
-      '개발사가 100% 책임질 수 있는 정밀 기능 검수(QA), 크로스브라우징, 성능 튜닝, 검색엔진 기술 규격(JSON-LD·메타·색인)을 완벽히 세팅합니다.',
+      '대형 교육·출판 플랫폼에서 검증된 시나리오 기반 정밀 QA와 크로스브라우징 검수, Core Web Vitals 속도 최적화, 검색엔진 기술 규격 세팅 및 안정적인 장기 유지보수를 제공합니다.',
     deliverables: [
-      'AI 디지털교과서 · 온라인교육·웹 시나리오 기반 기능·UI 정밀 QA',
+      'AI 디지털교과서 · 웹 · 모바일 시나리오 기반 기능·UI 정밀 검수(QA)',
       '구글 서치콘솔 · 네이버 서치어드바이저 색인 및 구조화 데이터 세팅',
-      'Core Web Vitals 로딩 속도 · 웹 표준·접근성 기술 최적화',
+      '로딩 속도 개선 · 웹 표준 점검 및 정기 유지관리(SLA) 지원',
     ],
     stack: 'QA Test Suite · Core Web Vitals · JSON-LD · Search Console',
     consultKey: '플랫폼 QA · 기술 최적화',
-  },
-  {
-    id: 'ontact-supporters',
-    num: '04',
-    label: '콘텐츠 · 파트 지원',
-    title: '온택트 콘텐츠 · 기술 지원',
-    summary: '수학 평가 문항·이러닝 콘텐츠 제작부터 기획·디자인·프론트 실무 파트까지 유연하게 지원합니다.',
-    description:
-      '교육·평가 콘텐츠(수학 문항·해설·지도안·영상) 제작 역량과 웹·UIX 실무 인력을 프로젝트 단계에 맞춰 유연하게 투입하는 온택트 지원 모델입니다.',
-    deliverables: [
-      '초·중·고 수학 평가 문항 · 시험지 · 해설 및 이러닝 콘텐츠 제작',
-      'UIX 디자인 시스템 표준화 · 프론트엔드 퍼블리싱 파트 지원',
-      'Figma · Git · 전용 PMS 기반 투명한 주간 산출물 공유',
-    ],
-    stack: 'EdTech Authoring · HWPX · Figma · GitHub · PMS',
-    consultKey: '온택트 콘텐츠 · 기술 지원',
   },
 ];
 
 const TURNKEY_DETAIL: SolutionDetail = {
   id: 'turnkey',
   num: '00',
-  label: '턴키 구축',
+  label: 'All-in-One Turnkey',
   title: '프로젝트 턴키 의뢰',
-  summary: '기획부터 UX/UI, 웹·AI 개발, 정밀 QA 오픈까지 하나의 전담팀이 끝까지 책임집니다.',
+  summary: 'AI 기획부터 웹사이트·어드민 개발, 유튜브·AI 연동, 정밀 QA 오픈까지 한 팀이 끝까지 책임집니다.',
   description:
-    '2016년부터 대형 파트너 프로젝트를 수행해 온 PM·기획·디자인·개발·QA 체계로 신규 서비스 구축부터 기존 플랫폼 리뉴얼·AI 고도화까지 흔들림 없이 완수합니다.',
+    '2016년부터 대형 파트너 프로젝트를 수행해 온 기획·디자인·개발·QA 체계로 신규 서비스 구축부터 기존 사이트 리뉴얼, 어드민 고도화, AI·유튜브 온보딩 통합 구축까지 흔들림 없이 완수합니다.',
   deliverables: [
-    '비즈니스 목표 기반 화면설계서(IA/와이어프레임) 및 기능명세서 수립',
-    '브랜드 맞춤형 UI 디자인 시스템 및 반응형 프론트엔드 구현',
-    '백엔드 · CMS · AI 워크플로우 통합 개발 및 정밀 QA 검수',
-    '오픈 후 안정화 모니터링 및 소스코드·운영 매뉴얼 투명 이관',
+    '비즈니스 목표 기반 화면설계서(IA/와이어프레임) 및 기능명세 수립',
+    '반응형 웹사이트 · 맞춤형 관리자 어드민(CMS) 통합 개발',
+    'AI 자동화 워크플로우 · 유튜브 채널 세팅 및 정밀 QA 검수',
+    '오픈 후 안정화 지원 및 원본 소스코드·운영 매뉴얼 100% 이관',
   ],
-  stack: 'Full-Stack Web · AI Integration · Enterprise QA · Cloud',
+  stack: 'AI Planning · Full-Stack Web/Admin · YouTube Onboarding · QA',
   consultKey: '프로젝트 턴키 의뢰',
 };
 
@@ -114,12 +111,14 @@ interface PortfolioProject {
   id: string;
   category: Exclude<ProjectCategory, '전체'>;
   partner: string;
+  partnerLogo: string;
+  logoHeight: string;
+  showWordmark?: boolean;
   period: string;
   title: string;
   summary: string;
   metrics: string;
   image: string;
-  liveUrl?: string;
   scope: string[];
   stack: string;
   consultKey: string;
@@ -130,30 +129,34 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'ebs-platform',
     category: '플랫폼·운영',
     partner: 'EBS',
+    partnerLogo: '/logos/ebs.png',
+    logoHeight: 'h-[20px]',
     period: '2019 ~ 2025 · 7년 연속',
     title: 'EBS 플랫폼 운영 대행 및 수학 콘텐츠 개발',
     summary:
       '공영 교육방송 EBS와 7년 연속 협력하며 이러닝 플랫폼 운영 대행 및 매일 10분 수학, 수업지도안·문항 개발 전 과정을 안정적으로 수행했습니다.',
     metrics: '7년 연속 협력 · 플랫폼 운영 및 수학 콘텐츠 통합 수행',
-    image: nomadLoungeImg,
+    image: '/portfolio/ebs-official.jpg',
     scope: [
       'EBS 이러닝 플랫폼 운영 대행 및 학기별 이슈 대응',
       '매일 10분 수학 및 공교육 맞춤형 수학 콘텐츠·수업지도안 개발',
       '대규모 정기 업데이트 일정 관리 및 품질 검수',
     ],
-    stack: 'EdTech Operations · LMS Management · Math Curriculum',
-    consultKey: 'AVRO Web · 이러닝 플랫폼',
+    stack: 'Platform Operations · Admin/LMS · Math Curriculum',
+    consultKey: '웹사이트 · 어드민 개발',
   },
   {
     id: 'miraen-web-qa',
     category: '웹·QA 검수',
     partner: '미래엔',
+    partnerLogo: '/logos/miraen.svg',
+    logoHeight: 'h-[18px]',
     period: '2023 ~ 2025 · 3년 연속',
     title: '미래엔 브랜드 웹 유지관리 · AI 디지털교과서 QA',
     summary:
       '미래엔 공식 브랜드 홈페이지 유지관리와 함께 차세대 AI 디지털교과서 플랫폼의 정밀 기능 검수(QA)를 3년 연속 수행했습니다.',
     metrics: '3년 연속 파트너십 · AI 디지털교과서 전 기능 정밀 QA',
-    image: darkTechImg,
+    image: '/portfolio/miraen-official.jpg',
     scope: [
       '미래엔 공식 브랜드 웹사이트 상시 유지관리 및 콘텐츠 운영',
       'AI 디지털교과서 플랫폼 시나리오별 기능·UI/UX 정밀 검수(QA)',
@@ -166,45 +169,49 @@ const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     id: 'woongjin-thinkbig',
     category: 'AI·에듀테크',
     partner: '웅진씽크빅',
+    partnerLogo: '/logos/woongjin.svg',
+    logoHeight: 'h-[24px]',
     period: '평가 콘텐츠 파트너',
     title: '웅진씽크빅 수학 시험지 · 평가 문항 및 해설 제작',
     summary:
       '웅진씽크빅의 핵심 수학 학습 평가 문항, 시험지 편집 및 정밀 정답·해설 콘텐츠 개발 파트너로 참여하고 있습니다.',
     metrics: '고난도 수식·평가 문항 정밀도 검증 · 체계적 제작 파이프라인',
-    image: editorialStudioImg,
+    image: '/portfolio/woongjin-official.jpg',
     scope: [
       '교육과정 연계 수학 평가 문항 및 시험지 세트 기획·제작',
       '학습자 이해도를 높이는 단계별 정답·해설 원고 집필 및 검수',
       '수식 조판 표준화 및 출판·디지털 멀티포맷 납품',
     ],
     stack: 'Math Assessment · HWPX Publishing · Editorial QA',
-    consultKey: '온택트 콘텐츠 · 기술 지원',
+    consultKey: '프로젝트 턴키 의뢰',
   },
   {
     id: 'mathhwp-ai',
     category: 'AI·에듀테크',
     partner: 'MathHWP',
-    period: 'AI EdTech SaaS',
+    partnerLogo: '/logos/mathhwp.png',
+    logoHeight: 'h-[22px]',
+    showWordmark: true,
+    period: '수식 AI 조판 플랫폼',
     title: 'MathHWP 수식 AI 조판 플랫폼 (PDF → HWPX)',
     summary:
       '축적한 수학 문항·조판 도메인 지식을 AI 기술로 확장하여, PDF 수학 문항을 편집 가능한 아래한글(HWPX) 수식 문서로 변환하는 플랫폼 구축·고도화에 참여했습니다.',
-    metrics: '수식 조판 공수 대폭 단축 · 라이브 AI 서비스 운영',
+    metrics: '수식 조판 공수 대폭 단축 · AI 수식 변환 플랫폼 고도화',
     image: mathhwpImg,
-    liveUrl: 'https://mathhwp.com/',
     scope: [
       '교육과정·수학 문항 구조 기획 및 정밀 변환 알고리즘 자문',
       'PDF/이미지 수식 인식 → HWPX 변환 워크플로우 고도화',
       '교사·강사 실무 환경에 맞춘 웹 UX 검수 및 전략적 파트너십',
     ],
     stack: 'Vision AI · Math HWPX Conversion · Web Platform',
-    consultKey: 'AVRO AI 에이전트',
+    consultKey: 'AI 기획 · 에이전트 개발',
   },
 ];
 
 const CLIENT_REVIEWS = [
   {
     role: '공공 · 교육 플랫폼 운영 총괄',
-    project: '대형 이러닝 플랫폼 장기 운영 · 콘텐츠 협력',
+    project: '대형 플랫폼 장기 운영 · 콘텐츠 협력',
     quotePrefix: '수년째 일관된 품질 기준과 안정적인 소통으로 ',
     quoteHighlight: '플랫폼 운영과 콘텐츠를 함께 책임져 주어 장기 파트너로 신뢰',
     quoteSuffix: '하고 있습니다.',
@@ -218,6 +225,63 @@ const CLIENT_REVIEWS = [
   },
 ];
 
+interface PortfolioCardProps {
+  project: PortfolioProject;
+  onSelect: (project: PortfolioProject) => void;
+}
+
+const PortfolioCard: FC<PortfolioCardProps> = ({ project, onSelect }) => {
+  return (
+    <article
+      onClick={() => onSelect(project)}
+      className="group bg-white rounded-[24px] overflow-hidden border border-[#E2E8F0] hover:border-[#0F172A]/25 hover:shadow-[0_18px_40px_rgba(15,23,42,0.08)] transition-all duration-300 cursor-pointer flex flex-col"
+    >
+      {/* Top Zone: Clean Unobstructed Official Partner Showcase Visual */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8FAFC] border-b border-[#F1F5F9]">
+        <img
+          src={project.image}
+          alt={`${project.partner} — ${project.title}`}
+          loading="lazy"
+          className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+
+      {/* Bottom Zone: Official Partner Logo + Title + Outcome */}
+      <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+        <div>
+          <div className="flex items-center justify-between gap-3">
+            <div className="h-[26px] flex items-center gap-1.5">
+              <img
+                src={project.partnerLogo}
+                alt={`${project.partner} 공식 로고`}
+                className={`${project.logoHeight} w-auto max-w-[116px] object-contain object-left`}
+              />
+              {project.showWordmark && (
+                <span className="font-display text-[15px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                  {project.partner}
+                </span>
+              )}
+            </div>
+            <span className="text-[12px] font-medium text-[#64748B] shrink-0">{project.period}</span>
+          </div>
+
+          <h3 className="mt-4 text-[19px] sm:text-[20px] font-extrabold tracking-[-0.025em] leading-[1.36] text-[#0F172A] group-hover:text-[#F54090] transition-colors">
+            {project.title}
+          </h3>
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-3 text-[13px] font-semibold">
+          <span className="text-[#64748B] truncate">{project.metrics}</span>
+          <span className="inline-flex items-center gap-1 text-[#0F172A] group-hover:text-[#F54090] transition-colors shrink-0">
+            <span>상세보기</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 export default function InseqServicesAndCases({ onJumpToConsult }: InseqServicesAndCasesProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>('전체');
   const [selectedSolution, setSelectedSolution] = useState<SolutionDetail | null>(null);
@@ -230,32 +294,32 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
 
   return (
     <>
-      {/* SECTION 3: SOLUTIONS — Spacious Minimalist Bento */}
-      <section id="service" className="bg-[#F8FAFC] py-24 sm:py-28 scroll-mt-[72px]">
+      {/* SECTION 3: CORE SERVICES — Simple Turnkey Banner + 4 Core Cards */}
+      <section id="service" className="bg-[#F8FAFC] py-22 sm:py-26 scroll-mt-[72px]">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 sm:mb-14">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
-              <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Solutions</div>
-              <h2 className="text-[28px] sm:text-[38px] font-extrabold tracking-[-0.035em] leading-[1.24] text-[#0F172A]">
-                에이브로의 핵심 솔루션
+              <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Services</div>
+              <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.24] text-[#0F172A]">
+                핵심 서비스
               </h2>
             </div>
             <p className="text-[15px] text-[#64748B] max-w-[400px] leading-[1.65]">
-              턴키 구축부터 AI 자동화, 플랫폼 운영·QA까지 필요한 범위에 맞춰 선택할 수 있습니다.
+              AI 기획·개발부터 웹사이트·어드민 구축, AI 유튜브 온보딩, 플랫폼 QA까지 필요한 범위만 선택할 수 있습니다.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Full-Width Turnkey Anchor Card */}
-            <div className="md:col-span-2 bg-white rounded-[24px] p-8 sm:p-11 border border-[#E2E8F0]">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="md:col-span-2 bg-white rounded-[24px] p-7 sm:p-10 border border-[#E2E8F0]">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div className="max-w-[560px]">
                   <div className="text-[12.5px] font-semibold text-[#F54090] mb-2">All-in-One Turnkey</div>
-                  <h3 className="text-[24px] sm:text-[28px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                  <h3 className="text-[23px] sm:text-[26px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
                     프로젝트 턴키 의뢰
                   </h3>
-                  <p className="mt-3 text-[15.5px] text-[#475569] leading-[1.68]">
-                    기획부터 UX/UI, 웹·AI 개발, 정밀 QA 오픈까지 하나의 전담팀이 처음부터 끝까지 책임집니다.
+                  <p className="mt-2.5 text-[15px] text-[#475569] leading-[1.68]">
+                    AI 기획부터 디자인, 웹·어드민 개발, 유튜브·AI 연동, QA 오픈까지 한 팀이 책임지고 완수합니다.
                   </p>
                 </div>
 
@@ -278,8 +342,8 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                 </div>
               </div>
 
-              {/* Clean Hairline 5-Step Flow (Zero Nested Cards) */}
-              <div className="mt-8 pt-6 border-t border-[#EAECEF] flex flex-wrap items-center justify-between gap-4 text-[13.5px] font-semibold text-[#334155]">
+              {/* Clean Hairline 5-Step Flow */}
+              <div className="mt-7 pt-5 border-t border-[#EAECEF] flex flex-wrap items-center justify-between gap-4 text-[13.5px] font-semibold text-[#334155]">
                 {TURNKEY_STEPS.map((label, idx) => (
                   <div key={label} className="flex items-center gap-4">
                     <span>{label}</span>
@@ -293,11 +357,11 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
               </div>
             </div>
 
-            {/* 4 Clean Bento Cards (Concise face, rich modal on click) */}
-            {BENTO_SOLUTIONS.map((item) => (
+            {/* 4 Clean Service Cards */}
+            {CORE_SERVICES.map((item) => (
               <div
                 key={item.id}
-                className="group bg-white rounded-[24px] p-8 sm:p-9 border border-[#E2E8F0] hover:border-[#0F172A]/25 transition-colors flex flex-col justify-between"
+                className="group bg-white rounded-[24px] p-7 sm:p-9 border border-[#E2E8F0] hover:border-[#0F172A]/25 transition-colors flex flex-col justify-between"
               >
                 <div>
                   <div className="text-[12.5px] font-semibold text-[#64748B] mb-3">
@@ -305,14 +369,14 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                     · {item.label}
                   </div>
 
-                  <h3 className="text-[22px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                  <h3 className="text-[21px] sm:text-[22px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-[15px] text-[#475569] leading-[1.7]">{item.summary}</p>
+                  <p className="mt-2.5 text-[15px] text-[#475569] leading-[1.68]">{item.summary}</p>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
+                <div className="mt-7 pt-5 border-t border-[#F1F5F9] flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => onJumpToConsult(item.consultKey)}
@@ -326,7 +390,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                     onClick={() => setSelectedSolution(item)}
                     className="text-[13px] font-semibold text-[#64748B] hover:text-[#0F172A] transition-colors cursor-pointer"
                   >
-                    상세 스펙
+                    상세 범위
                   </button>
                 </div>
               </div>
@@ -336,15 +400,15 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
       </section>
 
       {/* SECTION 4: COMPACT METRICS — 3 Clean Numbers */}
-      <section id="performance" className="bg-white py-20 sm:py-24">
+      <section id="performance" className="bg-white py-18 sm:py-22">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EAECEF]">
             <div className="py-6 md:py-2 md:pr-10">
               <div className="font-display tabular-nums text-[44px] sm:text-[52px] font-black tracking-[-0.04em] text-[#0F172A] leading-none">
                 2016<span className="text-[#F54090]">~</span>
               </div>
-              <div className="mt-3 text-[15.5px] font-bold text-[#0F172A]">이러닝 · 에듀테크 10년 업력</div>
-              <p className="mt-1 text-[13.5px] text-[#64748B]">플랫폼 운영에서 AI·웹 솔루션으로 확장</p>
+              <div className="mt-3 text-[15.5px] font-bold text-[#0F172A]">10년 플랫폼 · AI 실무 업력</div>
+              <p className="mt-1 text-[13.5px] text-[#64748B]">기획 · 제작 · 개발 · QA 원스톱 수행</p>
             </div>
 
             <div className="py-6 md:py-2 md:px-10">
@@ -366,13 +430,13 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
         </div>
       </section>
 
-      {/* SECTION 5: PORTFOLIO — 4 Verified Flagship Cases in Clean 2x2 Gallery */}
-      <section id="projects" className="bg-[#F8FAFC] py-24 sm:py-28 scroll-mt-[72px]">
+      {/* SECTION 5: PORTFOLIO — 4 Verified Official Partner Showcase Cases */}
+      <section id="projects" className="bg-[#F8FAFC] py-22 sm:py-26 scroll-mt-[72px]">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Portfolio</div>
-              <h2 className="text-[28px] sm:text-[38px] font-extrabold tracking-[-0.035em] leading-[1.24] text-[#0F172A]">
+              <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.24] text-[#0F172A]">
                 주요 수행 실적
               </h2>
             </div>
@@ -402,60 +466,22 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filteredProjects.map((project) => (
-              <article
+              <PortfolioCard
                 key={project.id}
-                onClick={() => setSelectedProject(project)}
-                className="group relative h-[360px] sm:h-[400px] rounded-[24px] overflow-hidden bg-[#0F172A] cursor-pointer"
-              >
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/35 to-transparent" />
-
-                <div className="absolute inset-x-0 bottom-0 p-7 sm:p-8 flex flex-col justify-end text-white">
-                  <div className="text-[12.5px] font-semibold text-[#F9A8D4] mb-2">
-                    {project.partner} · {project.period}
-                  </div>
-                  <h3 className="text-[21px] sm:text-[23px] font-extrabold tracking-[-0.025em] leading-[1.3]">
-                    {project.title}
-                  </h3>
-                  <div className="mt-4 pt-4 border-t border-white/15 flex items-center justify-between gap-3 text-[13px] font-semibold">
-                    <span className="text-white/80 truncate">{project.metrics}</span>
-                    {project.liveUrl ? (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[#F9A8D4] hover:text-white shrink-0"
-                      >
-                        <span>사이트 보기</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
-                    ) : (
-                      <span className="inline-flex items-center gap-1 text-white/80 group-hover:text-[#F9A8D4] transition-colors shrink-0">
-                        <span>상세보기</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </article>
+                project={project}
+                onSelect={setSelectedProject}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 6: CLIENT REVIEWS — 2 Focused Editorial Quotes */}
-      <section id="reviews" className="bg-white py-22 sm:py-26">
+      {/* SECTION 6: CLIENT REVIEWS — 2 Focused Quotes */}
+      <section id="reviews" className="bg-white py-20 sm:py-24">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
-          <div className="mb-12">
+          <div className="mb-10">
             <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Client Voice</div>
-            <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.25] text-[#0F172A]">
+            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.035em] leading-[1.25] text-[#0F172A]">
               오래 함께한 파트너의 평가
             </h2>
           </div>
@@ -464,16 +490,16 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
             {CLIENT_REVIEWS.map((review) => (
               <div
                 key={review.role}
-                className="bg-[#F8FAFC] rounded-[24px] p-8 sm:p-10 border border-[#E2E8F0]/80 flex flex-col justify-between"
+                className="bg-[#F8FAFC] rounded-[24px] p-7 sm:p-9 border border-[#E2E8F0]/80 flex flex-col justify-between"
               >
-                <p className="text-[16px] sm:text-[17px] leading-[1.78] text-[#334155]">
+                <p className="text-[15.5px] sm:text-[16.5px] leading-[1.78] text-[#334155]">
                   “{review.quotePrefix}
                   <mark className="bg-[#FDECF4] text-[#0F172A] font-bold px-1 py-0.5 rounded-sm">
                     {review.quoteHighlight}
                   </mark>
                   {review.quoteSuffix}”
                 </p>
-                <div className="mt-7 pt-5 border-t border-[#E2E8F0]">
+                <div className="mt-6 pt-5 border-t border-[#E2E8F0]">
                   <div className="text-[14px] font-bold text-[#0F172A]">{review.role}</div>
                   <div className="text-[12.5px] text-[#64748B] mt-0.5">{review.project}</div>
                 </div>
@@ -483,7 +509,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
         </div>
       </section>
 
-      {/* Solution Detail Modal */}
+      {/* Service Detail Modal */}
       {selectedSolution && (
         <div
           className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
@@ -546,7 +572,7 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
                 }}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[13.5px] font-bold cursor-pointer"
               >
-                <span>견적 문의하기</span>
+                <span>프로젝트 문의하기</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -561,37 +587,47 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="bg-white rounded-[24px] max-w-[620px] w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
+            className="bg-white rounded-[24px] max-w-[640px] w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-[220px] sm:h-[250px] shrink-0 bg-[#0F172A]">
+            <div className="relative aspect-[16/10] w-full shrink-0 bg-[#F8FAFC] border-b border-[#EAECEF]">
               <img
                 src={selectedProject.image}
                 alt={selectedProject.title}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="닫기"
-                className="absolute top-4 right-4 p-2 rounded-full bg-black/50 text-white hover:bg-black/80 cursor-pointer"
+                className="absolute top-4 right-4 p-2 rounded-full bg-black/55 text-white hover:bg-black/80 backdrop-blur-xs cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="absolute bottom-5 left-6 right-6 text-white">
-                <div className="text-[12.5px] font-semibold text-[#F9A8D4]">
-                  {selectedProject.partner} · {selectedProject.period}
-                </div>
-                <h3 className="mt-1 text-[21px] sm:text-[23px] font-extrabold tracking-[-0.025em]">
-                  {selectedProject.title}
-                </h3>
-              </div>
             </div>
 
             <div className="p-6 sm:p-8 overflow-y-auto">
-              <p className="text-[15px] text-[#334155] leading-[1.75]">{selectedProject.summary}</p>
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <div className="h-[26px] flex items-center gap-1.5">
+                  <img
+                    src={selectedProject.partnerLogo}
+                    alt={`${selectedProject.partner} 공식 로고`}
+                    className={`${selectedProject.logoHeight} w-auto max-w-[116px] object-contain object-left`}
+                  />
+                  {selectedProject.showWordmark && (
+                    <span className="font-display text-[15px] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+                      {selectedProject.partner}
+                    </span>
+                  )}
+                </div>
+                <span className="text-[12.5px] font-semibold text-[#F54090]">{selectedProject.period}</span>
+              </div>
+
+              <h3 className="text-[21px] sm:text-[23px] font-extrabold tracking-[-0.025em] text-[#0F172A]">
+                {selectedProject.title}
+              </h3>
+
+              <p className="mt-3 text-[15px] text-[#334155] leading-[1.75]">{selectedProject.summary}</p>
 
               <div className="mt-5 rounded-xl bg-[#FDECF4] px-4 py-3 text-[13.5px] font-bold text-[#0F172A]">
                 {selectedProject.metrics}
@@ -610,17 +646,6 @@ export default function InseqServicesAndCases({ onJumpToConsult }: InseqServices
               </div>
 
               <div className="mt-7 pt-5 border-t border-[#F1F5F9] flex flex-wrap items-center justify-end gap-3">
-                {selectedProject.liveUrl && (
-                  <a
-                    href={selectedProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#1E293B] text-white text-[13.5px] font-bold"
-                  >
-                    <span>실제 사이트 방문</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                )}
                 <button
                   type="button"
                   onClick={() => {

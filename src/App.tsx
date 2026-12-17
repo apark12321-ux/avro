@@ -94,9 +94,9 @@ export default function App() {
     return <CampaignArchivePage onBackHome={() => navigateTo('home')} />;
   }
 
-  let seoTitle = 'AVRO — 이러닝 · 온라인교육 전문가의 AI · 웹 · 플랫폼 QA 솔루션';
+  let seoTitle = 'AVRO — AI 전문 기획 · 제작 · 개발 회사';
   let seoDescription =
-    '대형 교육·출판사 출신 이러닝·온라인교육 전문가가 2016년 설립한 주식회사 에이브로(AVRO). 10년의 플랫폼 운영·콘텐츠·QA 노하우를 바탕으로 AI 자동화 및 맞춤형 웹 솔루션을 제공합니다.';
+    'AI 기획·에이전트 개발부터 웹사이트·관리자 어드민(CMS) 구축, AI 유튜브 온보딩, 플랫폼 QA까지 바로 쓰는 결과를 만드는 주식회사 에이브로(AVRO).';
 
   if (modalPolicy === 'terms') {
     seoTitle = '이용약관 | AVRO';
@@ -150,10 +150,10 @@ export default function App() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <div className="font-display text-[12px] font-extrabold tracking-[0.18em] text-[#F54090] uppercase">
-                  CAREERS AT AVRO
+                  CAREERS
                 </div>
                 <h2 className="mt-1.5 text-[24px] sm:text-[26px] font-black tracking-[-0.03em] text-[#111827]">
-                  에이브로와 함께 성장할
+                  함께 성장할
                   <br />
                   실무 동료를 찾습니다
                 </h2>
@@ -223,7 +223,7 @@ export default function App() {
                 type="button"
                 onClick={() => {
                   setIsCareersOpen(false);
-                  handleJumpToConsult('온택트 콘텐츠 · 기술 지원');
+                  handleJumpToConsult('프로젝트 턴키 의뢰');
                 }}
                 className="inline-flex items-center gap-1.5 text-[13px] font-bold text-[#4B5563] hover:text-[#111827] cursor-pointer"
               >

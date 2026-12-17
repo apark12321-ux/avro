@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, X } from 'lucide-react';
-import onboardingImg from '../assets/images/avro_membership_onboarding_1797212560166.jpg';
-import darkTechImg from '../assets/images/avro_pillar3_dark_tech_1797212559430.jpg';
-import editorialImg from '../assets/images/editorial_book_spread_1795479631800.jpg';
+import webAdminImg from '../assets/images/avro_membership_onboarding_1797212560166.jpg';
+import youtubeOnboardingImg from '../assets/images/course_youtube_creator_1796300018667.jpg';
+import aiQaWorkspaceImg from '../assets/images/story_ai_textbook_qa_1797262512200.jpg';
 
 interface InseqProcessAndStoryProps {
   onJumpToConsult: (presetSolution?: string) => void;
@@ -11,28 +11,28 @@ interface InseqProcessAndStoryProps {
 const PROCESS_STEPS = [
   {
     num: '01',
-    title: '무료 견적 상담',
-    desc: '목적·범위 파악 후 24시간 내 맞춤 견적과 일정 제안',
+    title: '무료 상담',
+    desc: '목표·범위 파악 후 24시간 내 맞춤 견적과 일정 제안',
   },
   {
     num: '02',
-    title: '전자계약 체결',
-    desc: '과업 범위와 마일스톤 확정 후 전담 PM 배정',
+    title: '기획 · 설계',
+    desc: '화면설계(IA)·어드민 구조·AI/유튜브 워크플로우 확정',
   },
   {
     num: '03',
-    title: '킥오프 · 협업 세팅',
-    desc: 'PMS · Figma · Git · Slack 전용 협업 채널 개설',
+    title: '제작 · 개발',
+    desc: '주간 공유 링크로 작업 현황을 투명하게 확인하며 구현',
   },
   {
     num: '04',
-    title: '주간 스프린트 진행',
-    desc: '스테이징 링크 상시 공유 및 실시간 피드백 반영',
+    title: 'QA · 온보딩',
+    desc: '시나리오 기능 검수(QA) 및 어드민·유튜브 실전 교육',
   },
   {
     num: '05',
-    title: '최종 검수 · 운영',
-    desc: '정밀 QA·기술 점검 후 원본 소스 이관 및 유지보수',
+    title: '오픈 · 운영',
+    desc: '원본 소스·계정 100% 고객 명의 이관 및 지속 유지보수',
   },
 ];
 
@@ -48,42 +48,42 @@ interface StoryItem {
 
 const STORIES: StoryItem[] = [
   {
-    id: 'story-heritage-evolution',
-    category: 'AVRO 인사이트',
+    id: 'story-web-admin',
+    category: '웹사이트 · 어드민',
     date: '2025.02',
-    title: '이러닝 · 온라인교육 전문가의 10년 현장 경험이 AI·웹 개발의 경쟁력이 된 이유',
-    image: onboardingImg,
-    consultKey: 'AVRO Web · 이러닝 플랫폼',
+    title: '비개발자도 바로 운영하는 웹사이트와 맞춤형 관리자 어드민(CMS) 설계 기준',
+    image: webAdminImg,
+    consultKey: '웹사이트 · 어드민 개발',
     body: [
-      '대형 교육·출판사에서 온라인교육과 콘텐츠 실무를 거친 대표의 현장 경험을 바탕으로 2016년 설립된 에이브로는, 지난 10년간 이러닝 플랫폼 운영, 온라인교육 콘텐츠 개발, 웹 유지관리 및 QA 분야에서 꾸준한 신뢰를 쌓아왔습니다.',
-      'EBS 7년 연속 협력, 미래엔 브랜드 웹 유지관리 및 AI 디지털교과서 기능 검수 3년 연속 수행, 웅진씽크빅 수학 평가 문항 제작 등 대형 프로젝트를 오래 수행하며 얻은 확신은 분명합니다. 화려한 겉모습보다 중요한 것은 일정 준수, 운영자가 쓰기 쉬운 구조, 그리고 오류를 사전에 잡는 검수(QA) 체계입니다.',
-      '새롭게 도약하는 에이브로는 이러닝·온라인교육 현장의 깊은 이해 위에 맞춤형 AI 에이전트와 모던 풀스택 웹 기술을 결합했습니다. 단발성 데모가 아니라, 실제 현장에서 매일 쓰이고 오래 유지되는 프로덕트를 만드는 것이 에이브로의 기준입니다.',
+      '웹사이트를 멋지게 만들고도 문구 하나 수정하거나 게시물을 올릴 때마다 매번 외주에 의존해야 한다면 운영 비용이 계속 쌓입니다. 좋은 웹사이트는 처음부터 운영자가 직접 다룰 수 있는 어드민(CMS)까지 함께 설계되어야 합니다.',
+      '기업 공식 사이트, 브랜드 랜딩, 학원·교육 포털을 구축할 때 실제 담당자의 업무 흐름에 맞춰 공지·문의·콘텐츠·권한 관리를 단순하게 구성합니다. 불필요한 메뉴를 덜어내고 하루 5분이면 관리할 수 있는 화면을 만드는 것이 핵심입니다.',
+      '도메인과 서버, 원본 소스코드는 100% 고객 명의로 투명하게 이관하며, 네이버 서치어드바이저·구글 서치콘솔 색인과 구조화 데이터(JSON-LD)까지 기본으로 세팅해 드립니다.',
+    ],
+  },
+  {
+    id: 'story-ai-youtube',
+    category: 'AI 유튜브 온보딩',
+    date: '2025.02',
+    title: 'AI로 시작하는 유튜브 온보딩 — 채널 세팅부터 대본·썸네일·편집 워크플로우까지',
+    image: youtubeOnboardingImg,
+    consultKey: 'AI 유튜브 온보딩',
+    body: [
+      '유튜브를 시작하고 싶어도 채널 초기 세팅, 촬영·화면 녹화 환경, 대본 작성과 편집 부담 때문에 첫 영상 업로드에서 멈추는 경우가 많습니다. 특히 기업 홍보 담당자, 학원·강사, 시니어 크리에이터일수록 단순하고 반복 가능한 제작 구조가 필요합니다.',
+      '기존 유튜브 개설·코칭 노하우에 최신 AI 도구를 결합해, 주제 기획 → AI 대본 초안 → 썸네일·자막 템플릿 → 얼굴 무노출/화면 녹화 업로드까지 혼자서도 꾸준히 이어갈 수 있는 맞춤형 워크플로우를 세팅합니다.',
+      '복잡한 영상 이론 대신 실제 채널 개설, 브랜딩 세팅, 첫 콘텐츠 업로드까지 1:1 실전 온보딩으로 함께 완성해 드립니다.',
     ],
   },
   {
     id: 'story-ai-qa',
-    category: '플랫폼 QA · 최적화',
-    date: '2025.02',
-    title: 'AI 디지털교과서 기능 검수(QA)와 검색 친화적 기술 세팅이 서비스 신뢰도를 결정합니다',
-    image: editorialImg,
-    consultKey: '플랫폼 QA · 기술 최적화',
-    body: [
-      'AI 기능이 들어간 최신 웹 플랫폼일수록 예상치 못한 브라우저·모바일 환경 오류나 응답 지연이 빈번합니다. 미래엔 AI 디지털교과서 플랫폼 기능 검수를 다년간 수행하며 에이브로는 단순 클릭 테스트를 넘어 실제 학습·업무 흐름 기준의 시나리오 QA 프로세스를 정립했습니다.',
-      '웹사이트 구축에서도 마찬가지입니다. 개발사가 보장할 수 없는 무리한 검색 순위 약속 대신, 시맨틱 마크업, JSON-LD 구조화 데이터, OpenGraph, Core Web Vitals 속도 튜닝, 서치콘솔·서치어드바이저 색인 점검 등 기술적으로 100% 검증 가능한 기본기를 완벽하게 납품합니다.',
-      '탄탄한 QA와 웹 표준 기술 세팅은 서비스 오픈 이후의 유지보수 비용을 줄이고 장기적인 브랜드 신뢰도를 쌓는 가장 확실한 투자입니다.',
-    ],
-  },
-  {
-    id: 'story-mathhwp-ai',
-    category: 'AI 엔지니어링',
+    category: 'AI 개발 · 플랫폼 QA',
     date: '2025.01',
-    title: '수학 문항 데이터에서 수식 AI(MathHWP)까지 — 현업 도메인 기반 AI 자동화 설계기',
-    image: darkTechImg,
-    consultKey: 'AVRO AI 에이전트',
+    title: '보여주기식 AI 데모가 아닌, 현업에서 안정적으로 돌아가는 AI 개발과 정밀 QA',
+    image: aiQaWorkspaceImg,
+    consultKey: 'AI 기획 · 에이전트 개발',
     body: [
-      '생성형 AI가 실제 현업에서 성과를 내려면 모델 성능 못지않게 해당 도메인의 데이터 구조와 작업자의 Pain Point를 정확히 아는 것이 중요합니다.',
-      '에이브로는 EBS·웅진씽크빅 문항 개발 현장에서 가장 시간이 많이 걸리는 PDF 수식 재조판 문제를 깊이 이해하고 있었기에, MathHWP(mathhwp.com) 수식 AI 변환 플랫폼의 교육과정 기획과 데이터 정밀 변환 고도화에 전략적 파트너로 참여할 수 있었습니다.',
-      '이제 이러한 문서 파싱·변환·검증 노하우를 일반 기업의 사내 문서 RAG 검색, 고객상담 자동화, 반복 리포트 생성 에이전트로 확장해 실질적인 업무 시간 단축을 돕고 있습니다.',
+      '생성형 AI와 웹 플랫폼이 실제 업무에서 성과를 내려면, 모델 성능 못지않게 현업 데이터 구조에 맞춘 기획과 예외 상황을 잡아내는 검수(QA) 체계가 결정적입니다.',
+      'EBS 7년 연속 협력, 미래엔 AI 디지털교과서 3년 연속 기능 검수(QA), MathHWP 수식 AI 변환 고도화까지 대형 프로젝트를 수행하며 쌓은 기준으로 사내 문서 RAG 검색, PDF·수식 자동화, 고객응대 에이전트를 설계합니다.',
+      '기획 단계에서 불필요한 기능을 덜어내고 핵심 자동화부터 빠르게 적용한 뒤, 크로스브라우징·응답 속도·시나리오 QA까지 마무리해 오래 쓰이는 서비스를 납품합니다.',
     ],
   },
 ];
@@ -93,14 +93,14 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
 
   return (
     <>
-      {/* SECTION 7: PROCESS — Sleek 5-Step Editorial Timeline */}
-      <section id="process" className="bg-[#F8FAFC] py-22 sm:py-26 scroll-mt-[72px]">
+      {/* SECTION 7: PROCESS — Clean 5-Step Editorial Timeline */}
+      <section id="process" className="bg-[#F8FAFC] py-20 sm:py-24 scroll-mt-[72px]">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
             <div>
               <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Process</div>
               <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.25] text-[#0F172A]">
-                투명한 5단계 진행 절차
+                심플한 5단계 진행 절차
               </h2>
             </div>
             <button
@@ -108,7 +108,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
               onClick={() => onJumpToConsult('프로젝트 턴키 의뢰')}
               className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0F172A] hover:text-[#F54090] transition-colors cursor-pointer self-start md:self-auto"
             >
-              <span>무료 견적 상담 시작하기</span>
+              <span>무료 상담 시작하기</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -132,13 +132,13 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
         </div>
       </section>
 
-      {/* SECTION 8: STORY — Clean 3-Column Editorial Cards */}
-      <section id="story" className="bg-white py-22 sm:py-26 scroll-mt-[72px]">
+      {/* SECTION 8: INSIGHTS — 3 Clean Editorial Cards */}
+      <section id="story" className="bg-white py-20 sm:py-24 scroll-mt-[72px]">
         <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
           <div className="mb-12">
-            <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Story</div>
+            <div className="text-[13px] font-semibold text-[#F54090] mb-2.5">Insights</div>
             <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.035em] leading-[1.25] text-[#0F172A]">
-              에이브로 인사이트
+              실무 인사이트
             </h2>
           </div>
 
@@ -165,7 +165,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
                       <span className="mx-1.5">·</span>
                       <span className="font-display">{story.date}</span>
                     </div>
-                    <h3 className="mt-2 text-[18px] font-bold tracking-[-0.025em] leading-[1.48] text-[#0F172A] group-hover:text-[#F54090] transition-colors">
+                    <h3 className="mt-2 text-[17.5px] font-bold tracking-[-0.025em] leading-[1.48] text-[#0F172A] group-hover:text-[#F54090] transition-colors">
                       {story.title}
                     </h3>
                   </div>
@@ -176,7 +176,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
         </div>
       </section>
 
-      {/* Story Article Reader Modal */}
+      {/* Insight Article Reader Modal */}
       {activeStory && (
         <div
           className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
@@ -230,7 +230,7 @@ export default function InseqProcessAndStory({ onJumpToConsult }: InseqProcessAn
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#F54090] hover:bg-[#ED237C] text-white text-[13.5px] font-bold cursor-pointer"
                 >
-                  <span>관련 솔루션 문의</span>
+                  <span>관련 서비스 문의</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
